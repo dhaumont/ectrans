@@ -18,12 +18,18 @@ Modes:
   placeholder  write fake output files with the same structure
   plot         parse the output files, write summary.csv and one plot per
                (executable, parameter value)
+  compare      plot the nvidia and intel results together
+
+--compiler nvidia|intel (default nvidia) selects the subfolder
+benchmark-results/<compiler> and benchmark-plots/<compiler>, and the default
+executables folder build-<compiler>/bin.
 
 Typical use:
   tools/ectrans_field_api_benchmark.py placeholder
   tools/ectrans_field_api_benchmark.py plot
-  tools/ectrans_field_api_benchmark.py profile --bin-dir ../../build-nvidia/bin
-  tools/ectrans_field_api_benchmark.py plot
+  tools/ectrans_field_api_benchmark.py profile --compiler intel --bin-dir ../../build-intel/bin
+  tools/ectrans_field_api_benchmark.py plot --compiler intel
+  tools/ectrans_field_api_benchmark.py compare
 """
 
 import argparse
@@ -79,6 +85,9 @@ WORKLOADS = [
     (159, 40, 40),
 ]
 
+COMPILERS = ["nvidia", "intel"]
+
+# Results and plots of each compiler go in a subfolder named after it.
 RESULTS_DIR = REPO_ROOT / "benchmark-results"
 PLOTS_DIR = REPO_ROOT / "benchmark-plots"
 
@@ -185,18 +194,18 @@ def check_params(parsed, family, value, workload, variant):
 
 # --------------------------------------------------------------------------- profile
 
-def find_bin_dir(bin_dir):
+def find_bin_dir(bin_dir, compiler):
     if bin_dir:
         return Path(bin_dir)
     for root in [Path.cwd(), REPO_ROOT, *REPO_ROOT.parents]:
-        cand = root / "build-nvidia" / "bin"
+        cand = root / f"build-{compiler}" / "bin"
         if cand.is_dir():
             return cand
-    return Path("build-nvidia/bin")
+    return Path(f"build-{compiler}/bin")
 
 
 def mode_profile(args):
-    bin_dir = find_bin_dir(args.bin_dir)
+    bin_dir = find_bin_dir(args.bin_dir, args.compiler)
     print(f"executables from: {bin_dir}")
     n_run = n_skip = n_fail = 0
     missing = set()
@@ -364,7 +373,7 @@ def placeholder_text(exe, family, value, workload, variant, rng, niter=10, nwarm
 
 
 def mode_placeholder(args):
-    rng = random.Random(args.seed)
+    rng = random.Random(f"{args.seed}-{args.compiler}")
     n_written = n_kept = 0
     for exe, family, value, workload, variant in iter_matrix(args.exes, args.families, args.workloads):
         out = run_path(args.results_dir, exe, family, value, workload, variant)
@@ -383,10 +392,10 @@ def mode_placeholder(args):
 
 # --------------------------------------------------------------------------- plot
 
-def collect(args):
+def collect(args, results_dir, compiler):
     records = []
     for exe, family, value, workload, variant in iter_matrix(args.exes, args.families, args.workloads):
-        path = run_path(args.results_dir, exe, family, value, workload, variant)
+        path = run_path(results_dir, exe, family, value, workload, variant)
         if not path.exists():
             continue
         try:
@@ -399,11 +408,11 @@ def collect(args):
         t, f, l = workload
         ngptot = parsed.get("ngptot", ngptot_octahedral(t))
         records.append(dict(
-            exe=exe, family=family, value=value, t=t, f=f, l=l, variant=variant,
+            compiler=compiler, exe=exe, family=family, value=value, t=t, f=f, l=l, variant=variant,
             ngptot=ngptot, workload=ngptot * f * l,
             timestep_ms=parsed["timestep_ms"], inv_trans_ms=parsed["inv_trans_ms"],
             dir_trans_ms=parsed["dir_trans_ms"], placeholder=is_placeholder(path),
-            file=str(path.relative_to(args.results_dir))))
+            file=str(path.relative_to(results_dir))))
     return records
 
 
@@ -415,7 +424,19 @@ def write_summary(records, path):
         w.writerows(records)
 
 
-def plot_one(recs, exe, family, value, out_path, dpi):
+def set_workload_ticks(ax, recs):
+    """One tick per workload; workloads within 10 % of each other share one label."""
+    ticks = []
+    for w, t, f, l in sorted({(r["workload"], r["t"], r["f"], r["l"]) for r in recs}):
+        if ticks and w < 1.1 * ticks[-1][0]:
+            ticks[-1][1].append(f"T{t} {f}×{l}")
+        else:
+            ticks.append((w, [f"T{t} {f}×{l}"]))
+    ax.set_xticks([w for w, _ in ticks])
+    ax.set_xticklabels(["\n".join(lbls) for _, lbls in ticks], fontsize=8)
+
+
+def plot_one(recs, compiler, exe, family, value, out_path, dpi):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -453,13 +474,11 @@ def plot_one(recs, exe, family, value, out_path, dpi):
     axr.grid(True, alpha=0.3)
     axr.set_xlabel("workload = ngptot × nfld × nlev")
 
-    ticks = sorted({(r["workload"], r["t"], r["f"], r["l"]) for r in recs})
-    axr.set_xticks([w for w, *_ in ticks])
-    axr.set_xticklabels([f"T{t}\n{f}×{l}" for _, t, f, l in ticks], fontsize=8)
+    set_workload_ticks(axr, recs)
     axr.minorticks_off()
     ax.minorticks_off()
 
-    title = f"{exe}   |   {family} = {value}"
+    title = f"{compiler}   |   {exe}   |   {family} = {value}"
     if any(r["placeholder"] for r in recs):
         title += "   (PLACEHOLDER DATA)"
     ax.set_title(title)
@@ -468,7 +487,7 @@ def plot_one(recs, exe, family, value, out_path, dpi):
 
 
 def mode_plot(args):
-    records = collect(args)
+    records = collect(args, args.results_dir, args.compiler)
     if not records:
         print(f"no result files found in {args.results_dir}", file=sys.stderr)
         return 1
@@ -479,9 +498,86 @@ def mode_plot(args):
         groups.setdefault((r["exe"], r["family"], r["value"]), []).append(r)
     for (exe, family, value), recs in sorted(groups.items()):
         out = plots_dir / f"{exe}__{family}-{value}.{args.format}"
-        plot_one(recs, exe, family, value, out, args.dpi)
+        plot_one(recs, args.compiler, exe, family, value, out, args.dpi)
         print(f"wrote {out}")
     print(f"plot: {len(groups)} plots and summary.csv in {plots_dir}")
+    return 0
+
+
+# --------------------------------------------------------------------------- compare
+
+COMPILER_COLOR = {"nvidia": "tab:green", "intel": "tab:blue"}
+
+
+def plot_compare(recs, exe, family, value, metric, out_path, dpi):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    key, label, _ = next(m for m in METRICS if m[0] == metric)
+    series = {}
+    for r in recs:
+        series.setdefault((r["compiler"], r["variant"]), []).append(r)
+    for v in series.values():
+        v.sort(key=lambda r: r["workload"])
+
+    fig, (ax, axr) = plt.subplots(2, 1, figsize=(8, 6.5), sharex=True,
+                                  gridspec_kw=dict(height_ratios=[3, 1.2], hspace=0.08))
+    for compiler in COMPILERS:
+        color = COMPILER_COLOR[compiler]
+        for variant in VARIANTS:
+            rs = series.get((compiler, variant))
+            if rs:
+                ax.plot([r["workload"] for r in rs], [r[key] for r in rs], color=color,
+                        label=f"{compiler} · {variant}", **VARIANT_STYLE[variant])
+        fa = {r["workload"]: r[key] for r in series.get((compiler, "field-api"), [])}
+        pts = [(r["workload"], fa[r["workload"]] / r[key])
+               for r in series.get((compiler, "reference"), []) if r["workload"] in fa and r[key] > 0]
+        if pts:
+            axr.plot(*zip(*pts), color=color, marker="o", label=compiler)
+
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_ylabel(f"{label} [ms]")
+    ax.grid(True, which="both", alpha=0.3)
+    ax.legend(fontsize=8, ncol=2)
+
+    axr.axhline(1.0, color="black", linewidth=0.8)
+    axr.set_ylabel("field-api / reference")
+    axr.grid(True, alpha=0.3)
+    axr.set_xlabel("workload = ngptot × nfld × nlev")
+
+    set_workload_ticks(axr, recs)
+    axr.minorticks_off()
+    ax.minorticks_off()
+
+    title = f"{exe}   |   {family} = {value}   |   nvidia vs intel"
+    if any(r["placeholder"] for r in recs):
+        title += "   (PLACEHOLDER DATA)"
+    ax.set_title(title)
+    fig.savefig(out_path, dpi=dpi, bbox_inches="tight")
+    plt.close(fig)
+
+
+def mode_compare(args):
+    records = []
+    for compiler in COMPILERS:
+        recs = collect(args, args.results_root / compiler, compiler)
+        if not recs:
+            print(f"warning: no {compiler} results in {args.results_root / compiler}", file=sys.stderr)
+        records += recs
+    if not records:
+        return 1
+    plots_dir = args.plots_root / "compare"
+    write_summary(records, plots_dir / "summary.csv")
+    groups = {}
+    for r in records:
+        groups.setdefault((r["exe"], r["family"], r["value"]), []).append(r)
+    for (exe, family, value), recs in sorted(groups.items()):
+        out = plots_dir / f"{exe}__{family}-{value}__{args.metric}.{args.format}"
+        plot_compare(recs, exe, family, value, args.metric, out, args.dpi)
+        print(f"wrote {out}")
+    print(f"compare: {len(groups)} plots and summary.csv in {plots_dir}")
     return 0
 
 
@@ -510,8 +606,9 @@ def parse_list(choices):
 
 def main(argv=None):
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--results-dir", type=Path, default=RESULTS_DIR,
-                        help=f"output files directory (default: {RESULTS_DIR})")
+    common.add_argument("--results-dir", dest="results_root", type=Path, default=RESULTS_DIR,
+                        help=f"root of the output files, one subfolder per compiler "
+                             f"(default: {RESULTS_DIR})")
     common.add_argument("--exes", type=parse_list(EXES), default=EXES,
                         help="comma-separated executables, full names or suffixes like gpu-dp")
     common.add_argument("--families", type=parse_list(list(FAMILIES)), default=list(FAMILIES),
@@ -520,12 +617,25 @@ def main(argv=None):
                         help="comma-separated T/F/L points (default: "
                              + ",".join("/".join(map(str, w)) for w in WORKLOADS) + ")")
 
+    with_compiler = argparse.ArgumentParser(add_help=False)
+    with_compiler.add_argument("--compiler", choices=COMPILERS, default="nvidia",
+                               help="compiler of the executables; results go in "
+                                    "<results-dir>/<compiler> (default: nvidia)")
+
+    plotting = argparse.ArgumentParser(add_help=False)
+    plotting.add_argument("--plots-dir", dest="plots_root", type=Path, default=PLOTS_DIR,
+                          help=f"root of the plots (default: {PLOTS_DIR})")
+    plotting.add_argument("--last-steps", type=int, default=7,
+                          help="number of final time steps averaged (default: 7; 0 = all)")
+    plotting.add_argument("--format", choices=["png", "pdf", "svg"], default="png")
+    plotting.add_argument("--dpi", type=int, default=150)
+
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="mode", required=True)
 
-    p = sub.add_parser("profile", parents=[common], help="run the executables")
-    p.add_argument("--bin-dir", help="directory of the executables (default: build-nvidia/bin "
+    p = sub.add_parser("profile", parents=[common, with_compiler], help="run the executables")
+    p.add_argument("--bin-dir", help="directory of the executables (default: build-<compiler>/bin "
                                      "searched upwards from the working and source directories)")
     p.add_argument("--force", action="store_true", help="rerun even if a real result exists")
     p.add_argument("--dry-run", action="store_true", help="print the commands only")
@@ -533,19 +643,25 @@ def main(argv=None):
     p.add_argument("--niter-warmup", type=int, help="passed as --niter-warmup")
     p.set_defaults(func=mode_profile)
 
-    p = sub.add_parser("placeholder", parents=[common], help="write fake output files")
+    p = sub.add_parser("placeholder", parents=[common, with_compiler], help="write fake output files")
     p.add_argument("--seed", type=int, default=42)
     p.set_defaults(func=mode_placeholder)
 
-    p = sub.add_parser("plot", parents=[common], help="plot the output files")
-    p.add_argument("--plots-dir", type=Path, default=PLOTS_DIR)
-    p.add_argument("--last-steps", type=int, default=7,
-                   help="number of final time steps averaged (default: 7; 0 = all)")
-    p.add_argument("--format", choices=["png", "pdf", "svg"], default="png")
-    p.add_argument("--dpi", type=int, default=150)
+    p = sub.add_parser("plot", parents=[common, with_compiler, plotting],
+                       help="plot the output files of one compiler")
     p.set_defaults(func=mode_plot)
 
+    p = sub.add_parser("compare", parents=[common, plotting],
+                       help="plot nvidia and intel results together, in <plots-dir>/compare")
+    p.add_argument("--metric", choices=[m[0] for m in METRICS], default="timestep_ms",
+                   help="timing to compare (default: timestep_ms)")
+    p.set_defaults(func=mode_compare)
+
     args = parser.parse_args(argv)
+    if hasattr(args, "compiler"):
+        args.results_dir = args.results_root / args.compiler
+    if hasattr(args, "plots_root") and hasattr(args, "compiler"):
+        args.plots_dir = args.plots_root / args.compiler
     return args.func(args)
 
 
