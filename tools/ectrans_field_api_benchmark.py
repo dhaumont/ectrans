@@ -54,13 +54,13 @@ VARIANTS = {
 COMMON_ARGS = ["--uvders", "--scders", "--vordiv"]
 
 # Each value gives one plot per executable; the other parameter keeps its default.
-FAMILIES = {
-    "nproma": [1, 32, 64],
-    "callmode": [1, 2],
+FAMILIES = {    
+    "callmode": [1, 2]
 }
 
 # Workload points (truncation, nfld, nlev).
 WORKLOADS = [
+    (79, 5, 5),
     (79, 10, 10),
     (79, 20, 20),
     (79, 40, 40),
