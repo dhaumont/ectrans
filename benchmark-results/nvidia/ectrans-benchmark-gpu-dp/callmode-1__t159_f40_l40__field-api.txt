@@ -1,0 +1,132 @@
+# command: build-nvidia-sp/bin/ectrans-benchmark-gpu-dp -t 159 -f 40 -l 40 --callmode 1 --uvders --scders --vordiv --field-api
+
+ecTrans at version: 2.2.0
+commit: 547228efb5799a1cb7c661f3bbffdf1e46b9c632
+
+ SETUP_TRANS: LDUSEFFTW option is not relevant for GPUs
+ R%NTMAX=          159
+ R%NSMAX=          159
+ setup_trans: sizes1 NUMP=          160
+ Using OpenACC
+    FG%ZAS:      7626752B
+    FG%ZAA:      7626752B
+   FG%ZAS0:       103680B
+   FG%ZAA0:       102400B
+ FG%ZEPSNM:       207360B
+ ===GPU arrays successfully allocated
+ 
+======= Start of runtime parameters =======
+ 
+call_mode  1
+nsmax      159
+grid       O160
+ndgl       320
+nproc      1
+nthread    4
+nprgpns    1
+nprgpew    1
+nprtrw     1
+nprtrv     1
+ngptot     108160
+ngptotg    108160
+nfld       40
+nlev       40
+nproma     108160
+npromatr   0
+ngpblks    1
+nspec2     25760
+nspec2g    25760
+luseflt    F
+lusefftw   F
+nopt_mem_tr0
+lvordiv    T
+lscders    T
+luvder     T
+lfield_api T
+lalloperm  T
+lpgp_on_gpu F
+lpsp_on_gpu F
+ 
+======= End of runtime parameters =======
+ 
+ 
+ectrans_benchmark initialisation, on 1 tasks, took      1.34 sec
+ 
+Running for 10 iterations with 3 extra warm-up iterations
+ 
+ DEV_ALLOC_SIZE = 68719476736
+Time step      1 took 36.0195
+Time step      2 took  0.0877
+Time step      3 took  0.0782
+Time step      4 took  0.0780
+Time step      5 took  0.0781
+Time step      6 took  0.0779
+Time step      7 took  0.0778
+Time step      8 took  0.0779
+Time step      9 took  0.0779
+Time step     10 took  0.0779
+Time step     11 took  0.0779
+Time step     12 took  0.0778
+Time step     13 took  0.0777
+ 
+======= End of spectral transforms  =======
+ 
+======= Start of time step stats =======
+ 
+Inverse transforms
+------------------
+avg  (s):   0.0556
+min  (s):   0.0554
+max  (s):   0.0557
+med  (s):   0.0556
+ 
+Direct transforms
+-----------------
+avg  (s):   0.0223
+min  (s):   0.0222
+max  (s):   0.0225
+med  (s):   0.0223
+ 
+Inverse-direct transforms
+-------------------------
+avg  (s):   0.0779
+min  (s):   0.0777
+max  (s):   0.0781
+med  (s):   0.0779
+loop (s):   0.7790
+ 
+======= End of time step stats =======
+ 
+===-=== START OF TIMING STATISTICS ===-===
+ 
+STATS FOR ALL TASKS
+ NUM ROUTINE                                     CALLS      MEAN(ms)       MAX(ms)   FRAC(%)  UNBAL(%)
+   0 PROGRAM        - Total                          1     40585.449     40585.449    100.00      0.00
+   1 SETUP_TRANS0   - Setup ecTrans                  1         0.082         0.082      0.00      0.00
+   2 SETUP_TRANS    - Setup ecTrans handle           1        69.948        69.948      0.17      0.00
+   3 TIME STEP      - Time step                     10        77.903        77.903      1.92      0.00
+   4 INV_TRANS      - Inverse transform             10        55.572        55.572      1.37      0.00
+   5 DIR_TRANS      - Direct transform              10        22.324        22.324      0.55      0.00
+ 102 LTINV_CTL      - Inv. Legendre transform       10         7.607         7.607      0.19      0.00
+ 103 LTDIR_CTL      - Dir. Legendre transform       10         6.869         6.869      0.17      0.00
+ 106 FTDIR_CTL      - Dir. Fourier transform        10         7.805         7.805      0.19      0.00
+ 107 FTINV_CTL      - Inv. Fourier transform        10        26.389        26.389      0.65      0.00
+ 140 SULEG          - Comp. of Leg. poly.            1        39.177        39.177      0.10      0.00
+ 152 LTINV_CTL      - M to L transposition          10        11.476        11.476      0.28      0.00
+ 153 LTDIR_CTL      - L to M transposition          10         3.642         3.642      0.09      0.00
+ 157 FTINV_CTL      - L to G transposition          10         8.638         8.638      0.21      0.00
+ 158 FTDIR_CTL      - G to L transposition          10         3.150         3.150      0.08      0.00
+ 400 GSTATS         - GSTATS itself               1939         0.000         0.000      0.00      0.00
+ 411 TRGTOL/TRLTOM  - MPI communications            10         0.009         0.009      0.00      0.00
+ 412 LTDIR/TRGTOL   - H<->D copies (direct)         10         0.097         0.097      0.00      0.00
+ 413 FTDIR          - Low level FFT                 10         7.767         7.767      0.19      0.00
+ 414 LEDIR          - Mat. mul.                     20         2.669         2.669      0.13      0.00
+ 421 TRLTOG/TRMTOL  - MPI communications            10         0.000         0.000      0.00      0.00
+ 422 LTINV/TRLTOG   - H<->D copies (inverse)        20         0.007         0.007      0.00      0.00
+ 423 FTINV          - Low level FFT                 10        22.264        22.264      0.55      0.00
+ 424 LEINV          - Mat. mul.                     20         3.635         3.635      0.18      0.00
+TOTAL MEASURED IMBALANCE =       0.0 SECONDS,  0.0 PERCENT
+TOTAL WALLCLOCK TIME      40.585 CPU TIME     40.585 VECTOR TIME      40.585
+
+
+===-=== END   OF TIMING STATISTICS ===-===

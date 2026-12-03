@@ -1,0 +1,1 @@
+# command: build-nvidia-sp/bin/ectrans-benchmark-cpu-sp -t 159 -f 80 -l 80 --callmode 2 --uvders --scders --vordiv
