@@ -46,10 +46,21 @@ EXES = [
 ]
 
 # --field-api and --keep-*-arrays-on-device are the two variants compared.
+# The CPU executables have no device, so their reference run gets no extra flag.
 VARIANTS = {
     "field-api": ["--field-api"],
     "reference": ["--keep-pgp-arrays-on-device", "--keep-psp-arrays-on-device"],
 }
+
+
+def is_gpu(exe):
+    return "-gpu-" in Path(exe).name
+
+
+def variant_args(exe, variant):
+    if variant == "reference" and not is_gpu(exe):
+        return []
+    return VARIANTS[variant]
 
 COMMON_ARGS = ["--uvders", "--scders", "--vordiv"]
 
@@ -110,7 +121,7 @@ def command(binary, family, value, workload, variant, niter=None, niter_warmup=N
     t, f, l = workload
     cmd = [str(binary), "-t", str(t), "-f", str(f), "-l", str(l),
            family_option(family), str(value)]
-    cmd += COMMON_ARGS + VARIANTS[variant]
+    cmd += COMMON_ARGS + variant_args(binary, variant)
     if niter is not None:
         cmd += ["-n", str(niter)]
     if niter_warmup is not None:
@@ -317,8 +328,8 @@ def placeholder_text(exe, family, value, workload, variant, rng, niter=10, nwarm
         "lvordiv    T", "lscders    T", "luvder     T",
         f"lfield_api {tf(is_fa)}",
         "lalloperm  T",
-        f"lpgp_on_gpu {tf(not is_fa)}",
-        f"lpsp_on_gpu {tf(not is_fa)}",
+        f"lpgp_on_gpu {tf(gpu and not is_fa)}",
+        f"lpsp_on_gpu {tf(gpu and not is_fa)}",
         " ",
         "======= End of runtime parameters =======",
         " ", " ",
