@@ -11,5 +11,7 @@ install/*
 source/*
 ecbundle
 /env.sh
+benchmark-results/
+benchmark-plots/
 
 
