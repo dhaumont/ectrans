@@ -1,0 +1,132 @@
+# command: build-intel-sp/bin/ectrans-benchmark-cpu-dp -t 159 -f 80 -l 80 --callmode 1 --uvders --scders --vordiv
+
+ecTrans at version: 2.2.0
+commit: 547228efb5799a1cb7c661f3bbffdf1e46b9c632
+
+ 
+======= Start of runtime parameters =======
+ 
+call_mode  1
+nsmax      159
+grid       O160
+ndgl       320
+nproc      1
+nthread    1
+nprgpns    1
+nprgpew    1
+nprtrw     1
+nprtrv     1
+ngptot     108160
+ngptotg    108160
+nfld       80
+nlev       80
+nproma     108160
+npromatr   0
+ngpblks    1
+nspec2     25760
+nspec2g    25760
+luseflt    F
+lusefftw   T
+nopt_mem_tr0
+lvordiv    T
+lscders    T
+luvder     T
+lfield_api F
+lalloperm  T
+lpgp_on_gpu F
+lpsp_on_gpu F
+ 
+======= End of runtime parameters =======
+ 
+ 
+ectrans_benchmark initialisation, on 1 tasks, took      1.62 sec
+ 
+Running for 10 iterations with 3 extra warm-up iterations
+ 
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]:           __  __ _____ __  __ _  _____ _     _         
+EC_MEMKILL[3389572]:     __/\_|  \/  | ____|  \/  | |/ /_ _| |   | |  __/\__
+EC_MEMKILL[3389572]:     \    / |\/| |  _| | |\/| | ' / | || |   | |  \    /
+EC_MEMKILL[3389572]:     /_  _\ |  | | |___| |  | | . \ | || |___| |__/_  _\
+EC_MEMKILL[3389572]:       \/ |_|  |_|_____|_|  |_|_|\_\___|_____|_____|\/  
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]:               BEGIN OF ECMWF MEMKILL REPORT
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: [ECMWF_MEMORY_SUPERVISOR:JOB_OR_SESSION_OUT_OF_MEMORY,ac6-100.bullx:/usr/local/sbin/watch_cgroup:l963:Thu Dec  3 16:50:21 2026]
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: [summary]
+EC_MEMKILL[3389572]: job/session: 1109002
+EC_MEMKILL[3389572]: requested/default memory limit for job/session: 8192MiB
+EC_MEMKILL[3389572]: sum of shmem, active and inactive anonymous memory of job/session: 8958MiB
+EC_MEMKILL[3389572]: ACTION: about to issue: 'kill -SIGKILL' to pid: 3371619
+EC_MEMKILL[3389572]: to-be-killed process: "build-intel-sp/bin/ectrans-benchmark-cpu-dp -t 159 -f 80 -l 80 --callmode 1 --uvders --scders --vordiv", with resident-segment-size: 24138MiB
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: [status of to-be-killed process as per /proc/3371619/status]
+EC_MEMKILL[3389572]: Name:	ectrans-benchma
+EC_MEMKILL[3389572]: VmPeak:	53068684 kB
+EC_MEMKILL[3389572]: VmSize:	53068684 kB
+EC_MEMKILL[3389572]: VmHWM:	24717460 kB
+EC_MEMKILL[3389572]: VmRSS:	24717456 kB
+EC_MEMKILL[3389572]: VmData:	52720900 kB
+EC_MEMKILL[3389572]: VmStk:	     552 kB
+EC_MEMKILL[3389572]: VmLib:	  208784 kB
+EC_MEMKILL[3389572]: VmPTE:	   48860 kB
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: [list of processes in cgroup]
+EC_MEMKILL[3389572]: pid:   3371619  ppid:   3197291  vsize:   51824MiB  rss:   24138MiB  starttime: Thu Dec  3 16:49:55 2026 (age:     26s)  comm: build-intel-sp/bin/ectrans-benchmark-cpu-dp -t 159 -f 80 -l 80 --callmode 1 --uvders --scders --vordiv  pipe:[2791893382]  <=== TO-BE-KILLED
+EC_MEMKILL[3389572]: pid:   3197291  ppid:   3163930  vsize:     266MiB  rss:      13MiB  starttime: Thu Dec  3 16:45:29 2026 (age:    292s)  comm: python3 source/ectrans/tools/ectrans_field_api_benchmark.py profile --bin=build-intel-sp/bin/  /dev/pts/77 
+EC_MEMKILL[3389572]: pid:   3164434  ppid:         1  vsize:     492MiB  rss:       9MiB  starttime: Thu Dec  3 16:44:41 2026 (age:    340s)  comm: /usr/libexec/gvfsd  socket:[2791402807] 
+EC_MEMKILL[3389572]: pid:   3163530  ppid:   3097336  vsize:     137MiB  rss:       8MiB  starttime: Thu Dec  3 16:44:40 2026 (age:    341s)  comm: sshd: cvap [priv]  /dev/null 
+EC_MEMKILL[3389572]: pid:   3164414  ppid:   3164402  vsize:     412MiB  rss:       8MiB  starttime: Thu Dec  3 16:44:41 2026 (age:    340s)  comm: gio monitor -f /run/systemd/sessions/1109002 /tmp/dbus-session-monitor.nSS9rC  /dev/null 
+EC_MEMKILL[3389572]: pid:   3163811  ppid:   3163530  vsize:     151MiB  rss:       7MiB  starttime: Thu Dec  3 16:44:41 2026 (age:    340s)  comm: sshd: cvap@pts/77  /dev/null 
+EC_MEMKILL[3389572]: pid:   3163930  ppid:   3163811  vsize:     234MiB  rss:       7MiB  starttime: Thu Dec  3 16:44:41 2026 (age:    340s)  comm: -bash  /dev/pts/77 
+EC_MEMKILL[3389572]: pid:   3164402  ppid:         1  vsize:     217MiB  rss:       3MiB  starttime: Thu Dec  3 16:44:41 2026 (age:    340s)  comm: /bin/bash /usr/libexec/dbus-1/dbus-kill-process-with-session 3164343  /dev/null 
+EC_MEMKILL[3389572]: pid:   3164343  ppid:         1  vsize:      78MiB  rss:       2MiB  starttime: Thu Dec  3 16:44:41 2026 (age:    340s)  comm: /usr/bin/dbus-daemon --syslog --fork --print-pid 6 --print-address 8 --session  /dev/null 
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: Contributions to job-cgroup-shmem footprint from tmpfs use (namespace of PID 3371619):
+EC_MEMKILL[3389572]: space use:
+EC_MEMKILL[3389572]: 1M	/dev/shm
+EC_MEMKILL[3389572]: 0M	/var/tmp
+EC_MEMKILL[3389572]: 0M	/tmp
+EC_MEMKILL[3389572]: 1M	total
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: inodes:
+EC_MEMKILL[3389572]: 5	/dev/shm
+EC_MEMKILL[3389572]: 1	/var/tmp
+EC_MEMKILL[3389572]: 2	/tmp
+EC_MEMKILL[3389572]: 8	total
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: [cgroup memory stats]
+EC_MEMKILL[3389572]: process_cgroup.cgroup: /sys/fs/cgroup/memory/user.slice/user-18876.slice/session-1109002.scope
+EC_MEMKILL[3389572]: process_cgroup.memory.max_usage_in_bytes: 25080320000
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_active_anon: 49152
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_active_file: 16588800
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_cache: 27738112
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_dirty: 0
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_inactive_anon: 9393500160
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_inactive_file: 11128832
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_mapped_file: 9105408
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_pgfault: 40664413
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_pgmajfault: 291
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_pgpgin: 40624756
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_pgpgout: 38324623
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_rss: 9393606656
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_rss_huge: 0
+EC_MEMKILL[3389572]: process_cgroup.memory.stat.total_shmem: 20480
+EC_MEMKILL[3389572]: process_cgroup.memory.usage_in_bytes: 9446293504
+EC_MEMKILL[3389572]: process_cgroup.uid: 18876
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]: 
+EC_MEMKILL[3389572]:                END OF ECMWF MEMKILL REPORT
+EC_MEMKILL[3389572]:           __  __ _____ __  __ _  _____ _     _         
+EC_MEMKILL[3389572]:     __/\_|  \/  | ____|  \/  | |/ /_ _| |   | |  __/\__
+EC_MEMKILL[3389572]:     \    / |\/| |  _| | |\/| | ' / | || |   | |  \    /
+EC_MEMKILL[3389572]:     /_  _\ |  | | |___| |  | | . \ | || |___| |__/_  _\
+EC_MEMKILL[3389572]:       \/ |_|  |_|_____|_|  |_|_|\_\___|_____|_____|\/  

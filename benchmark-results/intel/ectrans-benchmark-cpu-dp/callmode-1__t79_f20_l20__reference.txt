@@ -1,0 +1,112 @@
+# command: build-intel-sp/bin/ectrans-benchmark-cpu-dp -t 79 -f 20 -l 20 --callmode 1 --uvders --scders --vordiv
+
+ecTrans at version: 2.2.0
+commit: 547228efb5799a1cb7c661f3bbffdf1e46b9c632
+
+ 
+======= Start of runtime parameters =======
+ 
+call_mode  1
+nsmax      79
+grid       O80
+ndgl       160
+nproc      1
+nthread    1
+nprgpns    1
+nprgpew    1
+nprtrw     1
+nprtrv     1
+ngptot     28480
+ngptotg    28480
+nfld       20
+nlev       20
+nproma     28480
+npromatr   0
+ngpblks    1
+nspec2     6480
+nspec2g    6480
+luseflt    F
+lusefftw   T
+nopt_mem_tr0
+lvordiv    T
+lscders    T
+luvder     T
+lfield_api F
+lalloperm  T
+lpgp_on_gpu F
+lpsp_on_gpu F
+ 
+======= End of runtime parameters =======
+ 
+ 
+ectrans_benchmark initialisation, on 1 tasks, took      0.02 sec
+ 
+Running for 10 iterations with 3 extra warm-up iterations
+ 
+Time step      1 took  0.9721
+Time step      2 took  0.8566
+Time step      3 took  0.8624
+Time step      4 took  0.8485
+Time step      5 took  0.8551
+Time step      6 took  0.8497
+Time step      7 took  0.8490
+Time step      8 took  0.8584
+Time step      9 took  0.8530
+Time step     10 took  0.8526
+Time step     11 took  0.8470
+Time step     12 took  0.8587
+Time step     13 took  0.8564
+ 
+======= End of spectral transforms  =======
+ 
+======= Start of time step stats =======
+ 
+Inverse transforms
+------------------
+avg  (s):   0.6470
+min  (s):   0.6421
+max  (s):   0.6544
+med  (s):   0.6478
+ 
+Direct transforms
+-----------------
+avg  (s):   0.2059
+min  (s):   0.2043
+max  (s):   0.2081
+med  (s):   0.2055
+ 
+Inverse-direct transforms
+-------------------------
+avg  (s):   0.8528
+min  (s):   0.8470
+max  (s):   0.8587
+med  (s):   0.8528
+loop (s):   8.5287
+ 
+======= End of time step stats =======
+ 
+===-=== START OF TIMING STATISTICS ===-===
+ 
+STATS FOR ALL TASKS
+ NUM ROUTINE                                     CALLS      MEAN(ms)       MAX(ms)   FRAC(%)  UNBAL(%)
+   0 PROGRAM        - Total                          1     11244.531     11244.531    100.00      0.00
+   1 SETUP_TRANS0   - Setup ecTrans                  1         0.138         0.138      0.00      0.00
+   2 SETUP_TRANS    - Setup ecTrans handle           1         9.151         9.151      0.08      0.00
+   3 TIME STEP      - Time step                     10       852.869       852.869     75.85      0.00
+   4 INV_TRANS      - Inverse transform             10       646.954       646.954     57.53      0.00
+   5 DIR_TRANS      - Direct transform              10       205.887       205.887     18.31      0.00
+ 102 LTINV_CTL      - Inv. Legendre transform       10        66.782        66.782      5.94      0.00
+ 103 LTDIR_CTL      - Dir. Legendre transform       10        35.047        35.047      3.12      0.00
+ 106 FTDIR_CTL      - Dir. Fourier transform        10        80.127        80.127      7.13      0.00
+ 107 FTINV_CTL      - Inv. Fourier transform        10       296.773       296.773     26.39      0.00
+ 140 SULEG          - Comp. of Leg. poly.            1         8.865         8.865      0.08      0.00
+ 152 LTINV_CTL      - M to L transposition          10        15.589        15.589      1.39      0.00
+ 153 LTDIR_CTL      - L to M transposition          10         7.674         7.674      0.68      0.00
+ 157 FTINV_CTL      - L to G transposition          10       252.360       252.360     22.44      0.00
+ 158 FTDIR_CTL      - G to L transposition          10        77.310        77.310      6.88      0.00
+ 400 GSTATS         - GSTATS itself               1099         0.001         0.001      0.01      0.00
+TOTAL MEASURED IMBALANCE =       0.0 SECONDS,  0.0 PERCENT
+TOTAL WALLCLOCK TIME      11.245 CPU TIME     11.155 VECTOR TIME      11.155
+
+
+===-=== END   OF TIMING STATISTICS ===-===

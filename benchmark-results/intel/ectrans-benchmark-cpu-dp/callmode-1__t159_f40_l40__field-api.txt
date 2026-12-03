@@ -1,0 +1,682 @@
+# command: build-intel-sp/bin/ectrans-benchmark-cpu-dp -t 159 -f 40 -l 40 --callmode 1 --uvders --scders --vordiv --field-api
+
+ecTrans at version: 2.2.0
+commit: 547228efb5799a1cb7c661f3bbffdf1e46b9c632
+
+ 
+======= Start of runtime parameters =======
+ 
+call_mode  1
+nsmax      159
+grid       O160
+ndgl       320
+nproc      1
+nthread    1
+nprgpns    1
+nprgpew    1
+nprtrw     1
+nprtrv     1
+ngptot     108160
+ngptotg    108160
+nfld       40
+nlev       40
+nproma     108160
+npromatr   0
+ngpblks    1
+nspec2     25760
+nspec2g    25760
+luseflt    F
+lusefftw   T
+nopt_mem_tr0
+lvordiv    T
+lscders    T
+luvder     T
+lfield_api T
+lalloperm  T
+lpgp_on_gpu F
+lpsp_on_gpu F
+ 
+======= End of runtime parameters =======
+ 
+ 
+ectrans_benchmark initialisation, on 1 tasks, took      0.35 sec
+ 
+Running for 10 iterations with 3 extra warm-up iterations
+ 
+Time step      1 took 23.6156
+Time step      2 took 20.9911
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]:           __  __ _____ __  __ _  _____ _     _         
+EC_MEMKILL[3321623]:     __/\_|  \/  | ____|  \/  | |/ /_ _| |   | |  __/\__
+EC_MEMKILL[3321623]:     \    / |\/| |  _| | |\/| | ' / | || |   | |  \    /
+EC_MEMKILL[3321623]:     /_  _\ |  | | |___| |  | | . \ | || |___| |__/_  _\
+EC_MEMKILL[3321623]:       \/ |_|  |_|_____|_|  |_|_|\_\___|_____|_____|\/  
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]:               BEGIN OF ECMWF MEMKILL REPORT
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: [ECMWF_MEMORY_SUPERVISOR:JOB_OR_SESSION_OUT_OF_MEMORY,ac6-100.bullx:/usr/local/sbin/watch_cgroup:l963:Thu Dec  3 16:48:37 2026]
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: [summary]
+EC_MEMKILL[3321623]: job/session: 1109002
+EC_MEMKILL[3321623]: requested/default memory limit for job/session: 8192MiB
+EC_MEMKILL[3321623]: sum of shmem, active and inactive anonymous memory of job/session: 11636MiB
+EC_MEMKILL[3321623]: ACTION: about to issue: 'kill -SIGKILL' to pid: 3282687
+EC_MEMKILL[3321623]: to-be-killed process: "build-intel-sp/bin/ectrans-benchmark-cpu-dp -t 159 -f 40 -l 40 --callmode 1 --uvders --scders --vordiv --field-api", with resident-segment-size: 11468MiB
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: [status of to-be-killed process as per /proc/3282687/status]
+EC_MEMKILL[3321623]: Name:	ectrans-benchma
+EC_MEMKILL[3321623]: VmPeak:	13939492 kB
+EC_MEMKILL[3321623]: VmSize:	13913032 kB
+EC_MEMKILL[3321623]: VmHWM:	12896780 kB
+EC_MEMKILL[3321623]: VmRSS:	12752376 kB
+EC_MEMKILL[3321623]: VmData:	13565248 kB
+EC_MEMKILL[3321623]: VmStk:	     552 kB
+EC_MEMKILL[3321623]: VmLib:	  208784 kB
+EC_MEMKILL[3321623]: VmPTE:	   25392 kB
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: [list of processes in cgroup]
+EC_MEMKILL[3321623]: pid:   3282687  ppid:   3197291  vsize:   13586MiB  rss:   11468MiB  starttime: Thu Dec  3 16:47:41 2026 (age:     53s)  comm: build-intel-sp/bin/ectrans-benchmark-cpu-dp -t 159 -f 40 -l 40 --callmode 1 --uvders --scders --vordiv --field-api  pipe:[2791354260]  <=== TO-BE-KILLED
+EC_MEMKILL[3321623]: pid:   3197291  ppid:   3163930  vsize:     266MiB  rss:      13MiB  starttime: Thu Dec  3 16:45:29 2026 (age:    185s)  comm: python3 source/ectrans/tools/ectrans_field_api_benchmark.py profile --bin=build-intel-sp/bin/  /dev/pts/77 
+EC_MEMKILL[3321623]: pid:   3164434  ppid:         1  vsize:     492MiB  rss:       9MiB  starttime: Thu Dec  3 16:44:41 2026 (age:    233s)  comm: /usr/libexec/gvfsd  socket:[2791402807] 
+EC_MEMKILL[3321623]: pid:   3163530  ppid:   3097336  vsize:     137MiB  rss:       8MiB  starttime: Thu Dec  3 16:44:40 2026 (age:    234s)  comm: sshd: cvap [priv]  /dev/null 
+EC_MEMKILL[3321623]: pid:   3164414  ppid:   3164402  vsize:     412MiB  rss:       8MiB  starttime: Thu Dec  3 16:44:41 2026 (age:    233s)  comm: gio monitor -f /run/systemd/sessions/1109002 /tmp/dbus-session-monitor.nSS9rC  /dev/null 
+EC_MEMKILL[3321623]: pid:   3163811  ppid:   3163530  vsize:     151MiB  rss:       7MiB  starttime: Thu Dec  3 16:44:41 2026 (age:    233s)  comm: sshd: cvap@pts/77  /dev/null 
+EC_MEMKILL[3321623]: pid:   3163930  ppid:   3163811  vsize:     234MiB  rss:       7MiB  starttime: Thu Dec  3 16:44:41 2026 (age:    233s)  comm: -bash  /dev/pts/77 
+EC_MEMKILL[3321623]: pid:   3164402  ppid:         1  vsize:     217MiB  rss:       3MiB  starttime: Thu Dec  3 16:44:41 2026 (age:    233s)  comm: /bin/bash /usr/libexec/dbus-1/dbus-kill-process-with-session 3164343  /dev/null 
+EC_MEMKILL[3321623]: pid:   3164343  ppid:         1  vsize:      78MiB  rss:       2MiB  starttime: Thu Dec  3 16:44:41 2026 (age:    233s)  comm: /usr/bin/dbus-daemon --syslog --fork --print-pid 6 --print-address 8 --session  /dev/null 
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: [/usr/local/sbin/ec_show_cgroup_info:l78:ERROR] could not find cgroup memcg basedir for jobid: '1109002', current memcgs:
+EC_MEMKILL[3321623]: $VAR1 = [];
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] 00400000-7ffc34bb7000 ---p 00000000 00:00 0                              [rollup]
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss:            11800796 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss:            11793297 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Shared_Clean:       8248 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Shared_Dirty:          0 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Clean:     19336 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Dirty:  11773212 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced:     11800796 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Anonymous:      11773212 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] LazyFree:              0 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] AnonHugePages:         0 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] ShmemPmdMapped:        0 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] FilePmdMapped:         0 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Shared_Hugetlb:        0 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Hugetlb:       0 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Swap:                  0 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] SwapPss:               0 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Locked:                0 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] 00400000-0056b000 r-xp 00000000 00:3e 1241874158 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/bin/ectrans-benchmark-cpu-dp
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 1452 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 1252 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 1252 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Clean: 1252 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 1252 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me dw sd [QD_smaps_pid:3282687:ectrans-benchma] 0076b000-0076d000 r--p 0016b000 00:3e 1241874158 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/bin/ectrans-benchmark-cpu-dp
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me dw ac sd [QD_smaps_pid:3282687:ectrans-benchma] 0076d000-0078c000 rw-p 0016d000 00:3e 1241874158 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/bin/ectrans-benchmark-cpu-dp
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me dw ac sd [QD_smaps_pid:3282687:ectrans-benchma] 0078c000-007e6000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 01e63000-021b8000 rw-p 00000000 00:00 0 [heap]
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 3412 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 3244 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 3244 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Dirty: 3244 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 3244 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Anonymous: 3244 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 148f1c5ff000-14903c600000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] Size: 4718596 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 3307036 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 3307036 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Dirty: 3307036 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 3307036 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Anonymous: 3307036 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14903cf01000-14903d22d000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] Size: 3248 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 3240 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 3240 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Dirty: 3240 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 3240 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Anonymous: 3240 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14903df4b000-14903e3b1000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] Size: 4504 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 4480 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 4480 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Dirty: 4480 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 4480 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Anonymous: 4480 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14903e3b1000-14903e9d5000 r-xp 00000000 00:37 107146852 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_vml_def.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 6288 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14903e9d5000-14903ebd4000 ---p 00624000 00:37 107146852 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_vml_def.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14903ebd4000-14903ebd7000 r--p 00623000 00:37 107146852 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_vml_def.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14903ebd7000-14903ebec000 rw-p 00626000 00:37 107146852 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_vml_def.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14903ebec000-14903ebed000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14903ebed000-149041233000 r-xp 00000000 00:37 107146819 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_def.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 39192 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 2544 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 2544 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Clean: 2544 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 2544 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149041233000-149041433000 ---p 02646000 00:37 107146819 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_def.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149041433000-149041436000 r--p 02646000 00:37 107146819 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_def.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149041436000-14904143c000 rw-p 02649000 00:37 107146819 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_def.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14904143c000-14904143e000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149041aa1000-149041edb000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] Size: 4328 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 4312 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 4312 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Dirty: 4312 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 4312 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Anonymous: 4312 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1490429bc000-149042ec6000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] Size: 5160 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 1820 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 1820 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Dirty: 1820 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 1820 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Anonymous: 1820 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149043381000-14925d35f000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] Size: 8814456 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 8554468 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 8554468 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Dirty: 8554468 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 8554468 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Anonymous: 8554468 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925d563000-14925da66000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] Size: 5132 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 3712 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 3712 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Dirty: 3712 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 3712 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Anonymous: 3712 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925da66000-14925dae9000 r-xp 00000000 fd:02 264135 /usr/lib64/libpcre2-8.so.0.7.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925dae9000-14925dce8000 ---p 00083000 fd:02 264135 /usr/lib64/libpcre2-8.so.0.7.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925dce8000-14925dce9000 r--p 00082000 fd:02 264135 /usr/lib64/libpcre2-8.so.0.7.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925dce9000-14925dcea000 rw-p 00083000 fd:02 264135 /usr/lib64/libpcre2-8.so.0.7.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925dcea000-14925dd0a000 r-xp 00000000 fd:02 315285 /usr/lib64/libcrypt.so.1.1.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925dd0a000-14925df09000 ---p 00020000 fd:02 315285 /usr/lib64/libcrypt.so.1.1.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925df09000-14925df0a000 r--p 0001f000 fd:02 315285 /usr/lib64/libcrypt.so.1.1.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925df0a000-14925df13000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925df13000-14925df3a000 r-xp 00000000 fd:02 265591 /usr/lib64/libselinux.so.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925df3a000-14925e13a000 ---p 00027000 fd:02 265591 /usr/lib64/libselinux.so.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e13a000-14925e13b000 r--p 00027000 fd:02 265591 /usr/lib64/libselinux.so.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e13b000-14925e13c000 rw-p 00028000 fd:02 265591 /usr/lib64/libselinux.so.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e13c000-14925e13e000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e13e000-14925e15d000 r-xp 00000000 fd:02 272753 /usr/lib64/libbrotlicommon.so.1.0.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e15d000-14925e35d000 ---p 0001f000 fd:02 272753 /usr/lib64/libbrotlicommon.so.1.0.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e35d000-14925e35e000 r--p 0001f000 fd:02 272753 /usr/lib64/libbrotlicommon.so.1.0.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e35e000-14925e35f000 rw-p 00020000 fd:02 272753 /usr/lib64/libbrotlicommon.so.1.0.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e35f000-14925e37b000 r-xp 00000000 fd:02 271279 /usr/lib64/libsasl2.so.3.0.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e37b000-14925e57b000 ---p 0001c000 fd:02 271279 /usr/lib64/libsasl2.so.3.0.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e57b000-14925e57c000 r--p 0001c000 fd:02 271279 /usr/lib64/libsasl2.so.3.0.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e57c000-14925e57d000 rw-p 0001d000 fd:02 271279 /usr/lib64/libsasl2.so.3.0.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e57d000-14925e591000 r-xp 00000000 fd:02 265875 /usr/lib64/libresolv-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e591000-14925e790000 ---p 00014000 fd:02 265875 /usr/lib64/libresolv-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e790000-14925e791000 r--p 00013000 fd:02 265875 /usr/lib64/libresolv-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e791000-14925e792000 rw-p 00014000 fd:02 265875 /usr/lib64/libresolv-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e792000-14925e794000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e794000-14925e797000 r-xp 00000000 fd:02 266712 /usr/lib64/libkeyutils.so.1.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e797000-14925e996000 ---p 00003000 fd:02 266712 /usr/lib64/libkeyutils.so.1.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e996000-14925e997000 r--p 00002000 fd:02 266712 /usr/lib64/libkeyutils.so.1.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e997000-14925e998000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e998000-14925e9a7000 r-xp 00000000 fd:02 273272 /usr/lib64/libkrb5support.so.0.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925e9a7000-14925eba7000 ---p 0000f000 fd:02 273272 /usr/lib64/libkrb5support.so.0.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925eba7000-14925eba8000 r--p 0000f000 fd:02 273272 /usr/lib64/libkrb5support.so.0.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925eba8000-14925eba9000 rw-p 00010000 fd:02 273272 /usr/lib64/libkrb5support.so.0.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925eba9000-14925ed26000 r-xp 00000000 fd:02 266742 /usr/lib64/libunistring.so.2.1.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 1524 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925ed26000-14925ef25000 ---p 0017d000 fd:02 266742 /usr/lib64/libunistring.so.2.1.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925ef25000-14925ef29000 r--p 0017c000 fd:02 266742 /usr/lib64/libunistring.so.2.1.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925ef29000-14925ef2a000 rw-p 00180000 fd:02 266742 /usr/lib64/libunistring.so.2.1.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925ef2a000-14925ef35000 r-xp 00000000 fd:02 272765 /usr/lib64/libbrotlidec.so.1.0.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925ef35000-14925f135000 ---p 0000b000 fd:02 272765 /usr/lib64/libbrotlidec.so.1.0.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f135000-14925f136000 r--p 0000b000 fd:02 272765 /usr/lib64/libbrotlidec.so.1.0.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f136000-14925f137000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f137000-14925f145000 r-xp 00000000 fd:02 268278 /usr/lib64/liblber-2.4.so.2.10.9
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f145000-14925f345000 ---p 0000e000 fd:02 268278 /usr/lib64/liblber-2.4.so.2.10.9
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f345000-14925f346000 r--p 0000e000 fd:02 268278 /usr/lib64/liblber-2.4.so.2.10.9
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f346000-14925f347000 rw-p 0000f000 fd:02 268278 /usr/lib64/liblber-2.4.so.2.10.9
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f347000-14925f394000 r-xp 00000000 fd:02 268280 /usr/lib64/libldap-2.4.so.2.10.9
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f394000-14925f593000 ---p 0004d000 fd:02 268280 /usr/lib64/libldap-2.4.so.2.10.9
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f593000-14925f595000 r--p 0004c000 fd:02 268280 /usr/lib64/libldap-2.4.so.2.10.9
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f595000-14925f596000 rw-p 0004e000 fd:02 268280 /usr/lib64/libldap-2.4.so.2.10.9
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f596000-14925f599000 r-xp 00000000 fd:02 266493 /usr/lib64/libcom_err.so.2.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f599000-14925f798000 ---p 00003000 fd:02 266493 /usr/lib64/libcom_err.so.2.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f798000-14925f799000 r--p 00002000 fd:02 266493 /usr/lib64/libcom_err.so.2.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f799000-14925f79a000 rw-p 00003000 fd:02 266493 /usr/lib64/libcom_err.so.2.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f79a000-14925f7af000 r-xp 00000000 fd:02 266430 /usr/lib64/libk5crypto.so.3.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f7af000-14925f9ae000 ---p 00015000 fd:02 266430 /usr/lib64/libk5crypto.so.3.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f9ae000-14925f9b0000 r--p 00014000 fd:02 266430 /usr/lib64/libk5crypto.so.3.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f9b0000-14925f9b1000 rw-p 00016000 fd:02 266430 /usr/lib64/libk5crypto.so.3.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925f9b1000-14925fa8b000 r-xp 00000000 fd:02 267626 /usr/lib64/libkrb5.so.3.3
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925fa8b000-14925fc8b000 ---p 000da000 fd:02 267626 /usr/lib64/libkrb5.so.3.3
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925fc8b000-14925fc9a000 r--p 000da000 fd:02 267626 /usr/lib64/libkrb5.so.3.3
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925fc9a000-14925fc9c000 rw-p 000e9000 fd:02 267626 /usr/lib64/libkrb5.so.3.3
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925fc9c000-14925fcee000 r-xp 00000000 fd:02 266423 /usr/lib64/libgssapi_krb5.so.2.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925fcee000-14925feee000 ---p 00052000 fd:02 266423 /usr/lib64/libgssapi_krb5.so.2.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925feee000-14925fef0000 r--p 00052000 fd:02 266423 /usr/lib64/libgssapi_krb5.so.2.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925fef0000-14925fef1000 rw-p 00054000 fd:02 266423 /usr/lib64/libgssapi_krb5.so.2.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14925fef1000-14925ff01000 r-xp 00000000 fd:02 294507 /usr/lib64/libpsl.so.5.3.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14925ff01000-149260100000 ---p 00010000 fd:02 294507 /usr/lib64/libpsl.so.5.3.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149260100000-149260101000 r--p 0000f000 fd:02 294507 /usr/lib64/libpsl.so.5.3.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149260101000-149260102000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149260102000-14926016f000 r-xp 00000000 fd:02 264265 /usr/lib64/libssh.so.4.8.7
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926016f000-14926036f000 ---p 0006d000 fd:02 264265 /usr/lib64/libssh.so.4.8.7
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926036f000-149260371000 r--p 0006d000 fd:02 264265 /usr/lib64/libssh.so.4.8.7
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149260371000-149260373000 rw-p 0006f000 fd:02 264265 /usr/lib64/libssh.so.4.8.7
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149260373000-14926038f000 r-xp 00000000 fd:02 266744 /usr/lib64/libidn2.so.0.3.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926038f000-14926058f000 ---p 0001c000 fd:02 266744 /usr/lib64/libidn2.so.0.3.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926058f000-149260590000 r--p 0001c000 fd:02 266744 /usr/lib64/libidn2.so.0.3.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149260590000-149260591000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149260591000-1492605b6000 r-xp 00000000 fd:02 275616 /usr/lib64/libnghttp2.so.14.17.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492605b6000-1492607b5000 ---p 00025000 fd:02 275616 /usr/lib64/libnghttp2.so.14.17.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492607b5000-1492607b6000 r--p 00024000 fd:02 275616 /usr/lib64/libnghttp2.so.14.17.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492607b6000-1492607b8000 rw-p 00025000 fd:02 275616 /usr/lib64/libnghttp2.so.14.17.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492607b8000-149260845000 r-xp 00000000 fd:02 264214 /usr/lib64/libcurl.so.4.5.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149260845000-149260a45000 ---p 0008d000 fd:02 264214 /usr/lib64/libcurl.so.4.5.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149260a45000-149260a48000 r--p 0008d000 fd:02 264214 /usr/lib64/libcurl.so.4.5.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149260a48000-149260a49000 rw-p 00090000 fd:02 264214 /usr/lib64/libcurl.so.4.5.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149260a49000-149260cff000 r-xp 00000000 fd:02 267807 /usr/lib64/libcrypto.so.1.1.1k
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2776 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 1052 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Shared_Clean: 1052 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 1052 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149260cff000-149260eff000 ---p 002b6000 fd:02 267807 /usr/lib64/libcrypto.so.1.1.1k
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149260eff000-149260f2b000 r--p 002b6000 fd:02 267807 /usr/lib64/libcrypto.so.1.1.1k
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149260f2b000-149260f2f000 rw-p 002e2000 fd:02 267807 /usr/lib64/libcrypto.so.1.1.1k
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149260f2f000-149260f34000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149260f34000-149260fbb000 r-xp 00000000 fd:02 268209 /usr/lib64/libssl.so.1.1.1k
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149260fbb000-1492611bb000 ---p 00087000 fd:02 268209 /usr/lib64/libssl.so.1.1.1k
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492611bb000-1492611c4000 r--p 00087000 fd:02 268209 /usr/lib64/libssl.so.1.1.1k
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492611c4000-1492611c8000 rw-p 00090000 fd:02 268209 /usr/lib64/libssl.so.1.1.1k
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492611c8000-1492611c9000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492611c9000-1492611d9000 r-xp 00000000 00:37 109804785 /usr/local/apps/aec/1.1.2/lib64/libaec.so.0.1.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492611d9000-1492613d8000 ---p 00010000 00:37 109804785 /usr/local/apps/aec/1.1.2/lib64/libaec.so.0.1.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492613d8000-1492613d9000 r--p 0000f000 00:37 109804785 /usr/local/apps/aec/1.1.2/lib64/libaec.so.0.1.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492613d9000-1492613da000 rw-p 00010000 00:37 109804785 /usr/local/apps/aec/1.1.2/lib64/libaec.so.0.1.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492613da000-1492613ea000 r-xp 00000000 fd:02 266285 /usr/lib64/libbz2.so.1.0.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492613ea000-1492615e9000 ---p 00010000 fd:02 266285 /usr/lib64/libbz2.so.1.0.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492615e9000-1492615ea000 r--p 0000f000 fd:02 266285 /usr/lib64/libbz2.so.1.0.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492615ea000-1492615eb000 rw-p 00010000 fd:02 266285 /usr/lib64/libbz2.so.1.0.6
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492615eb000-149261607000 r-xp 00000000 fd:02 265291 /usr/lib64/liblz4.so.1.8.3
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149261607000-149261806000 ---p 0001c000 fd:02 265291 /usr/lib64/liblz4.so.1.8.3
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149261806000-149261807000 r--p 0001b000 fd:02 265291 /usr/lib64/liblz4.so.1.8.3
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149261807000-149261808000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149261808000-14926180a000 r-xp 00000000 fd:02 273597 /usr/lib64/libevent_pthreads-2.1.so.6.0.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926180a000-149261a09000 ---p 00002000 fd:02 273597 /usr/lib64/libevent_pthreads-2.1.so.6.0.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149261a09000-149261a0a000 r--p 00001000 fd:02 273597 /usr/lib64/libevent_pthreads-2.1.so.6.0.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149261a0a000-149261a0b000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149261a0b000-149261a42000 r-xp 00000000 fd:02 265045 /usr/lib64/libevent_core-2.1.so.6.0.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149261a42000-149261c42000 ---p 00037000 fd:02 265045 /usr/lib64/libevent_core-2.1.so.6.0.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149261c42000-149261c43000 r--p 00037000 fd:02 265045 /usr/lib64/libevent_core-2.1.so.6.0.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149261c43000-149261c44000 rw-p 00038000 fd:02 265045 /usr/lib64/libevent_core-2.1.so.6.0.2
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149261c44000-149261c92000 r-xp 00000000 fd:02 314720 /usr/lib64/libhwloc.so.15.2.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149261c92000-149261e92000 ---p 0004e000 fd:02 314720 /usr/lib64/libhwloc.so.15.2.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149261e92000-149261e93000 r--p 0004e000 fd:02 314720 /usr/lib64/libhwloc.so.15.2.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149261e93000-149261e94000 rw-p 0004f000 fd:02 314720 /usr/lib64/libhwloc.so.15.2.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149261e94000-149261eaa000 r-xp 00000000 fd:02 266115 /usr/lib64/libz.so.1.2.11
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149261eaa000-1492620aa000 ---p 00016000 fd:02 266115 /usr/lib64/libz.so.1.2.11
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492620aa000-1492620ab000 r--p 00016000 fd:02 266115 /usr/lib64/libz.so.1.2.11
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492620ab000-1492620ac000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492620ac000-1492620ae000 r-xp 00000000 fd:02 265881 /usr/lib64/libutil-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492620ae000-1492622ae000 ---p 00002000 fd:02 265881 /usr/lib64/libutil-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492622ae000-1492622af000 r--p 00002000 fd:02 265881 /usr/lib64/libutil-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492622af000-1492622b0000 rw-p 00003000 fd:02 265881 /usr/lib64/libutil-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492622b0000-149262368000 r-xp 00000000 00:37 106464701 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libopen-pal.so.40.30.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149262368000-149262568000 ---p 000b8000 00:37 106464701 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libopen-pal.so.40.30.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149262568000-14926256b000 r--p 000b8000 00:37 106464701 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libopen-pal.so.40.30.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926256b000-149262571000 rw-p 000bb000 00:37 106464701 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libopen-pal.so.40.30.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149262571000-149262578000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149262578000-149262636000 r-xp 00000000 00:37 106464703 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libopen-rte.so.40.30.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149262636000-149262836000 ---p 000be000 00:37 106464703 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libopen-rte.so.40.30.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149262836000-149262837000 r--p 000be000 00:37 106464703 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libopen-rte.so.40.30.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149262837000-14926283b000 rw-p 000bf000 00:37 106464703 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libopen-rte.so.40.30.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926283b000-14926283d000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926283d000-149262b53000 r-xp 00000000 00:3e 1241871757 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libeckit.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 3160 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 2716 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 2716 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Clean: 2716 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 2716 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149262b53000-149262d52000 ---p 00316000 00:3e 1241871757 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libeckit.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149262d52000-149262d60000 r--p 00315000 00:3e 1241871757 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libeckit.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149262d60000-149262d6a000 rw-p 00323000 00:3e 1241871757 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libeckit.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149262d6a000-149262d70000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149262d70000-149262dab000 r-xp 00000000 00:3e 1241872772 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libeckit_mpi.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149262dab000-149262faa000 ---p 0003b000 00:3e 1241872772 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libeckit_mpi.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149262faa000-149262fac000 r--p 0003a000 00:3e 1241872772 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libeckit_mpi.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149262fac000-149262faf000 rw-p 0003c000 00:3e 1241872772 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libeckit_mpi.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149262faf000-14926309f000 r-xp 00000000 00:37 106464691 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi.so.40.30.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926309f000-14926329f000 ---p 000f0000 00:37 106464691 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi.so.40.30.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926329f000-1492632a0000 r--p 000f0000 00:37 106464691 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi.so.40.30.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492632a0000-1492632b1000 rw-p 000f1000 00:37 106464691 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi.so.40.30.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492632b1000-1492632c3000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492632c3000-14926332c000 r-xp 00000000 00:37 106464693 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_mpifh.so.40.30.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926332c000-14926352b000 ---p 00069000 00:37 106464693 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_mpifh.so.40.30.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926352b000-14926352c000 r--p 00068000 00:37 106464693 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_mpifh.so.40.30.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926352c000-14926352d000 rw-p 00069000 00:37 106464693 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_mpifh.so.40.30.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926352d000-149263537000 r-xp 00000000 00:37 106464695 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_usempi_ignore_tkr.so.40.30.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149263537000-149263736000 ---p 0000a000 00:37 106464695 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_usempi_ignore_tkr.so.40.30.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149263736000-149263737000 r--p 00009000 00:37 106464695 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_usempi_ignore_tkr.so.40.30.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149263737000-149263738000 rw-p 0000a000 00:37 106464695 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_usempi_ignore_tkr.so.40.30.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149263738000-14926376d000 r-xp 00000000 00:37 106464697 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_usempif08.so.40.30.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926376d000-14926396c000 ---p 00035000 00:37 106464697 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_usempif08.so.40.30.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926396c000-14926396d000 r--p 00034000 00:37 106464697 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_usempif08.so.40.30.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926396d000-14926396f000 rw-p 00035000 00:37 106464697 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_usempif08.so.40.30.0
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926396f000-149263a7d000 r-xp 00000000 00:3e 1241872419 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libfckit.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 1080 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149263a7d000-149263c7c000 ---p 0010e000 00:3e 1241872419 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libfckit.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149263c7c000-149263c84000 r--p 0010d000 00:3e 1241872419 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libfckit.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149263c84000-149263c89000 rw-p 00115000 00:3e 1241872419 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libfckit.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149263c89000-149263c8c000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149263c8c000-149263c93000 r-xp 00000000 fd:02 265877 /usr/lib64/librt-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149263c93000-149263e92000 ---p 00007000 fd:02 265877 /usr/lib64/librt-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149263e92000-149263e93000 r--p 00006000 fd:02 265877 /usr/lib64/librt-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149263e93000-149263e94000 rw-p 00007000 fd:02 265877 /usr/lib64/librt-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149263e94000-149267f67000 r-xp 00000000 00:37 107146818 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_core.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 66380 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 2288 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 2288 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Clean: 2284 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 2288 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149267f67000-149268167000 ---p 040d3000 00:37 107146818 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_core.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 149268167000-14926816e000 r--p 040d3000 00:37 107146818 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_core.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926816e000-14926819e000 rw-p 040da000 00:37 107146818 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_core.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926819e000-1492681c5000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492681c5000-1492695c5000 r-xp 00000000 00:37 107146844 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_sequential.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 20480 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 1524 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 1524 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Clean: 1524 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 1524 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492695c5000-1492697c4000 ---p 01400000 00:37 107146844 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_sequential.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492697c4000-1492697c7000 r--p 013ff000 00:37 107146844 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_sequential.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492697c7000-1492697de000 rw-p 01402000 00:37 107146844 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_sequential.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492697de000-14926a13e000 r-xp 00000000 00:37 107146829 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_intel_lp64.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 9600 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 1744 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 1744 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Clean: 1744 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 1744 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a13e000-14926a33d000 ---p 00960000 00:37 107146829 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_intel_lp64.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a33d000-14926a33e000 r--p 0095f000 00:37 107146829 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_intel_lp64.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a33e000-14926a351000 rw-p 00960000 00:37 107146829 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_intel_lp64.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a351000-14926a356000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a356000-14926a53d000 r-xp 00000000 00:37 106974071 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libiomp5.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 1948 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 1224 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 1130 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Private_Clean: 1036 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 1224 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a53d000-14926a73d000 ---p 001e7000 00:37 106974071 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libiomp5.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a73d000-14926a73f000 r--p 001e7000 00:37 106974071 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libiomp5.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a73f000-14926a749000 rw-p 001e9000 00:37 106974071 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libiomp5.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a749000-14926a776000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a776000-14926a7ea000 r-xp 00000000 00:37 106974068 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libintlc.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a7ea000-14926a9ea000 ---p 00074000 00:37 106974068 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libintlc.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a9ea000-14926a9eb000 r--p 00074000 00:37 106974068 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libintlc.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a9eb000-14926a9ec000 rw-p 00075000 00:37 106974068 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libintlc.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a9ec000-14926a9ee000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926a9ee000-14926c772000 r-xp 00000000 00:37 106974090 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libsvml.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 30224 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 1856 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Pss: 1248 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 1856 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926c772000-14926c971000 ---p 01d84000 00:37 106974090 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libsvml.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926c971000-14926ca28000 r--p 01d83000 00:37 106974090 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libsvml.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ca28000-14926ca81000 rw-p 01e3a000 00:37 106974090 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libsvml.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ca81000-14926cb25000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926cb25000-14926cf36000 r-xp 00000000 00:37 106974066 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libimf.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 4164 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926cf36000-14926d135000 ---p 00411000 00:37 106974066 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libimf.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d135000-14926d13c000 r--p 00410000 00:37 106974066 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libimf.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d13c000-14926d1b3000 rw-p 00417000 00:37 106974066 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libimf.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d1b3000-14926d1dc000 r-xp 00000000 00:37 106974064 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libifport.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d1dc000-14926d3db000 ---p 00029000 00:37 106974064 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libifport.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d3db000-14926d3dc000 r--p 00028000 00:37 106974064 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libifport.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d3dc000-14926d3de000 rw-p 00029000 00:37 106974064 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libifport.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d3de000-14926d3e1000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d3e1000-14926d3e4000 r-xp 00000000 fd:02 265859 /usr/lib64/libdl-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d3e4000-14926d5e3000 ---p 00003000 fd:02 265859 /usr/lib64/libdl-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d5e3000-14926d5e4000 r--p 00002000 fd:02 265859 /usr/lib64/libdl-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d5e4000-14926d5e5000 rw-p 00003000 fd:02 265859 /usr/lib64/libdl-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d5e5000-14926d5fc000 r-xp 00000000 fd:02 262188 /usr/lib64/libgcc_s-8-20210514.so.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d5fc000-14926d7fb000 ---p 00017000 fd:02 262188 /usr/lib64/libgcc_s-8-20210514.so.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d7fb000-14926d7fc000 r--p 00016000 fd:02 262188 /usr/lib64/libgcc_s-8-20210514.so.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d7fc000-14926d7fd000 rw-p 00017000 fd:02 262188 /usr/lib64/libgcc_s-8-20210514.so.1
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d7fd000-14926d9ca000 r-xp 00000000 fd:02 265857 /usr/lib64/libc-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 1844 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 1292 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Shared_Clean: 1292 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 1292 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926d9ca000-14926dbc9000 ---p 001cd000 fd:02 265857 /usr/lib64/libc-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926dbc9000-14926dbcd000 r--p 001cc000 fd:02 265857 /usr/lib64/libc-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926dbcd000-14926dbcf000 rw-p 001d0000 fd:02 265857 /usr/lib64/libc-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926dbcf000-14926dbd3000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926dbd3000-14926dbee000 r-xp 00000000 fd:02 265873 /usr/lib64/libpthread-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926dbee000-14926dded000 ---p 0001b000 fd:02 265873 /usr/lib64/libpthread-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926dded000-14926ddee000 r--p 0001a000 fd:02 265873 /usr/lib64/libpthread-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ddee000-14926ddef000 rw-p 0001b000 fd:02 265873 /usr/lib64/libpthread-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ddef000-14926ddf3000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ddf3000-14926df74000 r-xp 00000000 fd:02 265861 /usr/lib64/libm-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 1540 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926df74000-14926e173000 ---p 00181000 fd:02 265861 /usr/lib64/libm-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e173000-14926e174000 r--p 00180000 fd:02 265861 /usr/lib64/libm-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e174000-14926e175000 rw-p 00181000 fd:02 265861 /usr/lib64/libm-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e175000-14926e2fb000 r-xp 00000000 fd:02 263191 /usr/lib64/libstdc++.so.6.0.25
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 1560 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Rss: 1388 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Shared_Clean: 1388 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Referenced: 1388 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e2fb000-14926e4fa000 ---p 00186000 fd:02 263191 /usr/lib64/libstdc++.so.6.0.25
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e4fa000-14926e506000 r--p 00185000 fd:02 263191 /usr/lib64/libstdc++.so.6.0.25
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e506000-14926e507000 rw-p 00191000 fd:02 263191 /usr/lib64/libstdc++.so.6.0.25
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e507000-14926e50a000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e50a000-14926e542000 r-xp 00000000 00:37 106974051 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libcilkrts.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e542000-14926e742000 ---p 00038000 00:37 106974051 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libcilkrts.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e742000-14926e743000 r--p 00038000 00:37 106974051 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libcilkrts.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e743000-14926e746000 rw-p 00039000 00:37 106974051 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libcilkrts.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e746000-14926e747000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e747000-14926e89e000 r-xp 00000000 00:37 106974080 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libirng.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 1372 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926e89e000-14926ea9d000 ---p 00157000 00:37 106974080 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libirng.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ea9d000-14926ea9e000 r--p 00156000 00:37 106974080 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libirng.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ea9e000-14926eab1000 rw-p 00157000 00:37 106974080 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libirng.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926eab1000-14926eab2000 r-xp 00000000 00:3e 1241871297 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libparkind_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926eab2000-14926ecb1000 ---p 00001000 00:3e 1241871297 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libparkind_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ecb1000-14926ecb2000 r--p 00000000 00:3e 1241871297 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libparkind_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ecb2000-14926ecb3000 rw-p 00001000 00:3e 1241871297 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libparkind_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ecb3000-14926edf4000 r-xp 00000000 00:3e 1241873413 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libfiat.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 1284 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926edf4000-14926eff3000 ---p 00141000 00:3e 1241873413 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libfiat.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926eff3000-14926eff6000 r--p 00140000 00:3e 1241873413 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libfiat.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926eff6000-14926f026000 rw-p 00143000 00:3e 1241873413 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libfiat.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926f026000-14926f1c1000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] Size: 1644 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926f1c1000-14926f380000 r-xp 00000000 00:3e 1241872852 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libfield_api_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 1788 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926f380000-14926f580000 ---p 001bf000 00:3e 1241872852 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libfield_api_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926f580000-14926f594000 r--p 001bf000 00:3e 1241872852 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libfield_api_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926f594000-14926f5be000 rw-p 001d3000 00:3e 1241872852 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libfield_api_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926f5be000-14926f5c0000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926f5c0000-14926f5fa000 r-xp 00000000 00:3e 1241871816 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_common.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926f5fa000-14926f7f9000 ---p 0003a000 00:3e 1241871816 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_common.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926f7f9000-14926f7fa000 r--p 00039000 00:3e 1241871816 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_common.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926f7fa000-14926f7fe000 rw-p 0003a000 00:3e 1241871816 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_common.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926f7fe000-14926f7ff000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926f7ff000-14926f8e4000 r-xp 00000000 00:3e 1241874143 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926f8e4000-14926fae4000 ---p 000e5000 00:3e 1241874143 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2048 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926fae4000-14926fae6000 r--p 000e5000 00:3e 1241874143 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926fae6000-14926faec000 rw-p 000e7000 00:3e 1241874143 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926faec000-14926faee000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926faee000-14926fb19000 r-xp 00000000 00:3e 1241875929 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_field_view_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926fb19000-14926fd18000 ---p 0002b000 00:3e 1241875929 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_field_view_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926fd18000-14926fd1a000 r--p 0002a000 00:3e 1241875929 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_field_view_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926fd1a000-14926fd1d000 rw-p 0002c000 00:3e 1241875929 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_field_view_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926fd1d000-14926fd1f000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926fd1f000-14926fd28000 r-xp 00000000 00:3e 1241875692 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_field_api_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926fd28000-14926ff27000 ---p 00009000 00:3e 1241875692 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_field_api_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] Size: 2044 kB
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ff27000-14926ff28000 r--p 00008000 00:3e 1241875692 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_field_api_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ff28000-14926ff29000 rw-p 00009000 00:3e 1241875692 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libectrans_field_api_dp.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ff29000-14926ff58000 r-xp 00000000 fd:02 265849 /usr/lib64/ld-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me dw sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ff59000-14926ffa9000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ffa9000-14926ffc9000 r--p 00000000 00:37 106974060 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libifcoremt.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 14926ffc9000-1492700b1000 r-xp 00020000 00:37 106974060 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libifcoremt.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492700b1000-1492700e6000 r--p 00108000 00:37 106974060 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libifcoremt.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me sd [QD_smaps_pid:3282687:ectrans-benchma] 1492700e6000-1492700e9000 r--p 0013c000 00:37 106974060 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libifcoremt.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492700e9000-1492700ec000 rw-p 0013f000 00:37 106974060 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libifcoremt.so.5
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 1492700ec000-149270140000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149270152000-149270158000 rw-p 00000000 00:00 0 [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149270158000-149270159000 r--p 0002f000 fd:02 265849 /usr/lib64/ld-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr mw me dw ac sd [QD_smaps_pid:3282687:ectrans-benchma] 149270159000-14927015b000 rw-p 00030000 fd:02 265849 /usr/lib64/ld-2.28.so
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me dw ac sd [QD_smaps_pid:3282687:ectrans-benchma] 7ffc34ac5000-7ffc34b4f000 rw-p 00000000 00:00 0 [stack]
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd wr mr mw me gd ac [QD_smaps_pid:3282687:ectrans-benchma] 7ffc34bb1000-7ffc34bb5000 r--p 00000000 00:00 0 [vvar]
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd mr pf io de dd sd [QD_smaps_pid:3282687:ectrans-benchma] 7ffc34bb5000-7ffc34bb7000 r-xp 00000000 00:00 0 [vdso]
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex mr mw me de sd [QD_smaps_pid:3282687:ectrans-benchma] ffffffffff600000-ffffffffff601000 r-xp 00000000 00:00 0 [vsyscall]
+EC_MEMKILL[3321623]: [QD_smaps_pid:3282687:ectrans-benchma] VmFlags: rd ex 
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] COMMAND       PID USER   FD   TYPE DEVICE SIZE/OFF       NODE NAME
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  cwd    DIR   0,62       70  311267116 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle (10.120.5.5:/mnt/bodh1lnxsap-01_pool/perm_b)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  rtd    DIR  253,2     4096          2 /
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  txt    REG   0,62  1753104 1241874158 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/bin/ectrans-benchmark-cpu-dp (10.120.5.5:/mnt/bodh1lnxsap-01_pool/perm_b)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55  6745014  107146852 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_vml_def.so (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55 41122476  107146819 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_def.so (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   543312     264135 /usr/lib64/libpcre2-8.so.0.7.1
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   136040     315285 /usr/lib64/libcrypt.so.1.1.0
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   172096     265591 /usr/lib64/libselinux.so.1
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   134440     272753 /usr/lib64/libbrotlicommon.so.1.0.6
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   125440     271279 /usr/lib64/libsasl2.so.3.0.0
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    88896     265875 /usr/lib64/libresolv-2.28.so
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    16192     266712 /usr/lib64/libkeyutils.so.1.6
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    71464     273272 /usr/lib64/libkrb5support.so.0.1
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2  1760264     266742 /usr/lib64/libunistring.so.2.1.0
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    52704     272765 /usr/lib64/libbrotlidec.so.1.0.6
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    67296     268278 /usr/lib64/liblber-2.4.so.2.10.9
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   329144     268280 /usr/lib64/libldap-2.4.so.2.10.9
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    16808     266493 /usr/lib64/libcom_err.so.2.1
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    96272     266430 /usr/lib64/libk5crypto.so.3.1
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   975584     267626 /usr/lib64/libkrb5.so.3.3
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   355976     266423 /usr/lib64/libgssapi_krb5.so.2.2
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    69672     294507 /usr/lib64/libpsl.so.5.3.1
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   473016     264265 /usr/lib64/libssh.so.4.8.7
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   162224     266744 /usr/lib64/libidn2.so.0.3.6
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   167088     275616 /usr/lib64/libnghttp2.so.14.17.0
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   604824     264214 /usr/lib64/libcurl.so.4.5.0
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2  3088064     267807 /usr/lib64/libcrypto.so.1.1.1k
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   619832     268209 /usr/lib64/libssl.so.1.1.1k
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55    72712  109804785 /usr/local/apps/aec/1.1.2/lib64/libaec.so.0.1.2 (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    73160     266285 /usr/lib64/libbz2.so.1.0.6
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   119840     265291 /usr/lib64/liblz4.so.1.8.3
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    11760     273597 /usr/lib64/libevent_pthreads-2.1.so.6.0.2
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   237088     265045 /usr/lib64/libevent_core-2.1.so.6.0.2
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   332448     314720 /usr/lib64/libhwloc.so.15.2.0
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    99656     266115 /usr/lib64/libz.so.1.2.11
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    17024     265881 /usr/lib64/libutil-2.28.so
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55  2392088  106464701 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libopen-pal.so.40.30.1 (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55  2621664  106464703 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libopen-rte.so.40.30.1 (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,62          1241871757 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libeckit.so (10.120.5.5:/mnt/bodh1lnxsap-01_pool/perm_b) (stat: Permission denied)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,62          1241872772 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libeckit_mpi.so (10.120.5.5:/mnt/bodh1lnxsap-01_pool/perm_b) (stat: Permission denied)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55 10823952  106464691 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi.so.40.30.1 (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55  2526160  106464693 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_mpifh.so.40.30.0 (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55   113856  106464695 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_usempi_ignore_tkr.so.40.30.0 (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55  1239928  106464697 /usr/local/apps/hpcx-openmpi/2.9.0/INTEL/2021.4/ec-hpcx-ompi/lib/libmpi_usempif08.so.40.30.0 (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,62          1241872419 /etc/ecmwf/nfs/dh1_perm_b/cvap/accord/ectrans_bundle/build-intel-sp/lib/libfckit.so (10.120.5.5:/mnt/bodh1lnxsap-01_pool/perm_b) (stat: Permission denied)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    42744     265877 /usr/lib64/librt-2.28.so
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55 71154246  107146818 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_core.so (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55 22118110  107146844 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_sequential.so (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55 11273271  107146829 /usr/local/apps/intel/parallel_studio_xe_2019_update5/compilers_and_libraries_2019.5.281/linux/mkl/lib/intel64_lin/libmkl_intel_lp64.so (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55  2472833  106974071 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libiomp5.so (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55   519456  106974068 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libintlc.so.5 (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55 35200664  106974090 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libsvml.so (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55  5116008  106974066 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libimf.so (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55   209960  106974064 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libifport.so.5 (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    19128     265859 /usr/lib64/libdl-2.28.so
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2    99672     262188 /usr/lib64/libgcc_s-8-20210514.so.1
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2  2164744     265857 /usr/lib64/libc-2.28.so
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2   149936     265873 /usr/lib64/libpthread-2.28.so
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2  1598920     265861 /usr/lib64/libm-2.28.so
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG  253,2  1661432     263191 /usr/lib64/libstdc++.so.6.0.25
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55   324676  106974051 /usr/local/apps/intel/oneAPI_2021_update3/compiler/2021.4.0/linux/compiler/lib/intel64_lin/libcilkrts.so.5 (nfs-gpil.master:/tc_usr_local)
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l910:INFO-lsof:3282687:build-in] ectrans-b 3282687 cvap  mem    REG   0,55  1596688  106974080 /usr/loc
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l917:INFO-gstack:3282687:build-in] #0  0x000014926f830ba0 in ?? ()
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l917:INFO-gstack:3282687:build-in] #1  0x00000000000000f8 in ?? ()
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l917:INFO-gstack:3282687:build-in] #2  0x00000000000000f9 in ?? ()
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l917:INFO-gstack:3282687:build-in] #3  0x00007ffc34b46680 in ?? ()
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l917:INFO-gstack:3282687:build-in] #4  0x00000000000013b3 in ?? ()
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l917:INFO-gstack:3282687:build-in] #5  0x0000000000000000 in ?? ()
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l924:INFO-shm] 
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l924:INFO-shm] ------ Shared Memory Segments --------
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l924:INFO-shm] key        shmid      owner      perms      bytes      nattch     status      
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l924:INFO-shm] 
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l924:INFO-shm]               total        used        free      shared  buff/cache   available
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l924:INFO-shm] Mem:         515249      370393       41558        6932      103297      129535
+EC_MEMKILL[3321623]: [/usr/local/sbin/watch_cgroup:l924:INFO-shm] Swap:             0           0           0
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: Contributions to job-cgroup-shmem footprint from tmpfs use (namespace of PID 3282687):
+EC_MEMKILL[3321623]: space use:
+EC_MEMKILL[3321623]: 1M	/dev/shm
+EC_MEMKILL[3321623]: 0M	/var/tmp
+EC_MEMKILL[3321623]: 0M	/tmp
+EC_MEMKILL[3321623]: 1M	total
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: inodes:
+EC_MEMKILL[3321623]: 2	/dev/shm
+EC_MEMKILL[3321623]: 1	/var/tmp
+EC_MEMKILL[3321623]: 2	/tmp
+EC_MEMKILL[3321623]: 5	total
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: [cgroup memory stats]
+EC_MEMKILL[3321623]: process_cgroup.cgroup: /sys/fs/cgroup/memory/user.slice/user-18876.slice/session-1109002.scope
+EC_MEMKILL[3321623]: process_cgroup.memory.max_usage_in_bytes: 13241147392
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_active_anon: 57344
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_active_file: 16867328
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_cache: 29204480
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_dirty: 0
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_inactive_anon: 12201717760
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_inactive_file: 12328960
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_mapped_file: 11272192
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_pgfault: 22738913
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_pgmajfault: 264
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_pgpgin: 22700034
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_pgpgout: 19713944
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_rss: 12201820160
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_rss_huge: 0
+EC_MEMKILL[3321623]: process_cgroup.memory.stat.total_shmem: 8192
+EC_MEMKILL[3321623]: process_cgroup.memory.usage_in_bytes: 12266754048
+EC_MEMKILL[3321623]: process_cgroup.uid: 18876
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]: 
+EC_MEMKILL[3321623]:                END OF ECMWF MEMKILL REPORT
+EC_MEMKILL[3321623]:           __  __ _____ __  __ _  _____ _     _         
+EC_MEMKILL[3321623]:     __/\_|  \/  | ____|  \/  | |/ /_ _| |   | |  __/\__
+EC_MEMKILL[3321623]:     \    / |\/| |  _| | |\/| | ' / | || |   | |  \    /
+EC_MEMKILL[3321623]:     /_  _\ |  | | |___| |  | | . \ | || |___| |__/_  _\
+EC_MEMKILL[3321623]:       \/ |_|  |_|_____|_|  |_|_|\_\___|_____|_____|\/  
