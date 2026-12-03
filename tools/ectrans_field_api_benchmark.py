@@ -64,8 +64,8 @@ WORKLOADS = [
     (79, 10, 10),
     (79, 20, 20),
     (79, 40, 40),
+    (159, 20, 20),
     (159, 40, 40),
-    (255, 40, 40),
 ]
 
 RESULTS_DIR = REPO_ROOT / "benchmark-results"
