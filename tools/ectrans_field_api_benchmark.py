@@ -19,6 +19,8 @@ Modes:
   plot         parse the output files, write summary.csv and one plot per
                (executable, parameter value)
   compare      plot the nvidia and intel results together
+  report       regenerate all plots and write report.md with tables of the
+               field-api vs reference change for every compiler and case
 
 --compiler nvidia|intel (default nvidia) selects the subfolder
 benchmark-results/<compiler> and benchmark-plots/<compiler>, and the default
@@ -392,16 +394,23 @@ def mode_placeholder(args):
 
 # --------------------------------------------------------------------------- plot
 
-def collect(args, results_dir, compiler):
+def collect(args, results_dir, compiler, failures=None):
+    """Parse the result files of one compiler; unparseable files go to `failures`."""
     records = []
     for exe, family, value, workload, variant in iter_matrix(args.exes, args.families, args.workloads):
         path = run_path(results_dir, exe, family, value, workload, variant)
         if not path.exists():
             continue
+        text = path.read_text()
         try:
-            parsed = parse_output(path.read_text(), args.last_steps)
+            if not [ln for ln in text.splitlines() if ln.strip() and not ln.startswith("#")]:
+                raise ValueError("no output (the run failed or was killed)")
+            parsed = parse_output(text, args.last_steps)
         except ValueError as err:
             print(f"warning: cannot parse {path}: {err}", file=sys.stderr)
+            if failures is not None:
+                failures.append(dict(compiler=compiler, exe=exe, family=family, value=value,
+                                     workload=workload, variant=variant, reason=str(err)))
             continue
         for msg in check_params(parsed, family, value, workload, variant):
             print(f"warning: {path}: {msg}", file=sys.stderr)
@@ -486,21 +495,32 @@ def plot_one(recs, compiler, exe, family, value, out_path, dpi):
     plt.close(fig)
 
 
+def group_records(records):
+    groups = {}
+    for r in records:
+        groups.setdefault((r["exe"], r["family"], r["value"]), []).append(r)
+    return dict(sorted(groups.items()))
+
+
+def make_plots(args, compiler, records, plots_dir):
+    """One plot per (exe, family, value); returns {key: path}."""
+    write_summary(records, plots_dir / "summary.csv")
+    paths = {}
+    for (exe, family, value), recs in group_records(records).items():
+        out = plots_dir / f"{exe}__{family}-{value}.{args.format}"
+        plot_one(recs, compiler, exe, family, value, out, args.dpi)
+        print(f"wrote {out}")
+        paths[(exe, family, value)] = out
+    return paths
+
+
 def mode_plot(args):
     records = collect(args, args.results_dir, args.compiler)
     if not records:
         print(f"no result files found in {args.results_dir}", file=sys.stderr)
         return 1
-    plots_dir = Path(args.plots_dir)
-    write_summary(records, plots_dir / "summary.csv")
-    groups = {}
-    for r in records:
-        groups.setdefault((r["exe"], r["family"], r["value"]), []).append(r)
-    for (exe, family, value), recs in sorted(groups.items()):
-        out = plots_dir / f"{exe}__{family}-{value}.{args.format}"
-        plot_one(recs, args.compiler, exe, family, value, out, args.dpi)
-        print(f"wrote {out}")
-    print(f"plot: {len(groups)} plots and summary.csv in {plots_dir}")
+    paths = make_plots(args, args.compiler, records, args.plots_dir)
+    print(f"plot: {len(paths)} plots and summary.csv in {args.plots_dir}")
     return 0
 
 
@@ -559,6 +579,19 @@ def plot_compare(recs, exe, family, value, metric, out_path, dpi):
     plt.close(fig)
 
 
+def make_compare(args, records, metric):
+    """One comparison plot per (exe, family, value); returns {key: path}."""
+    plots_dir = args.plots_root / "compare"
+    write_summary(records, plots_dir / "summary.csv")
+    paths = {}
+    for (exe, family, value), recs in group_records(records).items():
+        out = plots_dir / f"{exe}__{family}-{value}__{metric}.{args.format}"
+        plot_compare(recs, exe, family, value, metric, out, args.dpi)
+        print(f"wrote {out}")
+        paths[(exe, family, value)] = out
+    return paths
+
+
 def mode_compare(args):
     records = []
     for compiler in COMPILERS:
@@ -568,16 +601,191 @@ def mode_compare(args):
         records += recs
     if not records:
         return 1
-    plots_dir = args.plots_root / "compare"
-    write_summary(records, plots_dir / "summary.csv")
-    groups = {}
+    paths = make_compare(args, records, args.metric)
+    print(f"compare: {len(paths)} plots and summary.csv in {args.plots_root / 'compare'}")
+    return 0
+
+
+# --------------------------------------------------------------------------- report
+
+def pct_change(fa, ref):
+    return 100.0 * (fa / ref - 1.0)
+
+
+def fmt_pct(d, threshold):
+    if d is None:
+        return "–"
+    txt = f"{d:+.1f} %"
+    return f"**{txt}**" if abs(d) >= threshold else txt
+
+
+def fmt_workload(workload):
+    t, f, l = workload
+    return f"T{t} {f}×{l}"
+
+
+def pair_runs(records):
+    """{(compiler, exe, family, value, workload): {variant: record}}"""
+    pairs = {}
     for r in records:
-        groups.setdefault((r["exe"], r["family"], r["value"]), []).append(r)
-    for (exe, family, value), recs in sorted(groups.items()):
-        out = plots_dir / f"{exe}__{family}-{value}__{args.metric}.{args.format}"
-        plot_compare(recs, exe, family, value, args.metric, out, args.dpi)
-        print(f"wrote {out}")
-    print(f"compare: {len(groups)} plots and summary.csv in {plots_dir}")
+        key = (r["compiler"], r["exe"], r["family"], r["value"], (r["t"], r["f"], r["l"]))
+        pairs.setdefault(key, {})[r["variant"]] = r
+    return pairs
+
+
+def deltas(pair):
+    """Percentage change field-api vs reference per metric, or None if a run is missing."""
+    if "field-api" not in pair or "reference" not in pair:
+        return None
+    return {key: pct_change(pair["field-api"][key], pair["reference"][key])
+            for key, _, _ in METRICS if pair["reference"][key] > 0}
+
+
+def md_table(header, rows, align=None):
+    align = align or ["---"] * len(header)
+    lines = ["| " + " | ".join(header) + " |", "|" + "|".join(align) + "|"]
+    lines += ["| " + " | ".join(str(c) for c in row) + " |" for row in rows]
+    return lines
+
+
+def md_image(path, base, alt):
+    return f"![{alt}]({Path(os.path.relpath(path, base)).as_posix()})"
+
+
+def mode_report(args):
+    import datetime
+
+    out_path = args.output or args.plots_root / "report.md"
+    base = out_path.parent
+    th = args.threshold
+
+    records, failures, compilers = [], [], []
+    for compiler in COMPILERS:
+        recs = collect(args, args.results_root / compiler, compiler, failures)
+        if recs:
+            compilers.append(compiler)
+            records += recs
+    if not records:
+        print(f"no results found in {args.results_root}", file=sys.stderr)
+        return 1
+
+    plots = {c: make_plots(args, c, [r for r in records if r["compiler"] == c],
+                           args.plots_root / c) for c in compilers}
+    compare = make_compare(args, records, "timestep_ms") if len(compilers) > 1 else {}
+
+    pairs = pair_runs(records)
+    present = {(r["compiler"], r["exe"], r["family"], r["value"], (r["t"], r["f"], r["l"]), r["variant"])
+               for r in records}
+    failed = {(f["compiler"], f["exe"], f["family"], f["value"], f["workload"], f["variant"])
+              for f in failures}
+    missing = [(c, exe, fam, val, wl, var)
+               for c in compilers
+               for exe, fam, val, wl, var in iter_matrix(args.exes, args.families, args.workloads)
+               if (c, exe, fam, val, wl, var) not in present | failed]
+    columns = [(fam, val) for fam in args.families for val in FAMILIES[fam]]
+    exes = [e for e in args.exes if any(r["exe"] == e for r in records)]
+    placeholder = any(r["placeholder"] for r in records)
+
+    L = ["# Field-API benchmark report", ""]
+    L += [f"Generated on {datetime.date.today().isoformat()} by "
+          f"`tools/ectrans_field_api_benchmark.py report`, from `{os.path.relpath(args.results_root, base)}`.",
+          ""]
+    if placeholder:
+        L += ["> **Warning: some results are placeholder data, not real measurements.**", ""]
+    L += ["Compilers: " + ", ".join(f"**{c}**" for c in compilers) + ".  ",
+          "Workloads (truncation, fields × levels): "
+          + ", ".join(fmt_workload(w) for w in args.workloads) + ".", ""]
+
+    L += ["## How to read the tables", "",
+          "Each case runs the executable twice with "
+          f"`{' '.join(COMMON_ARGS)}` and compares:", "",
+          "- **field-api**: `--field-api`",
+          "- **reference**: `--keep-pgp-arrays-on-device --keep-psp-arrays-on-device` on GPU, "
+          "no extra flag on CPU", "",
+          "**Δ = (field-api − reference) / reference.** A negative Δ means field-api is faster, "
+          f"a positive Δ means it is slower. Values of ±{th:g} % or more are in **bold**.", "",
+          f"- *Time step*: mean of the last {args.last_steps or 'all'} time steps",
+          "- *INV* / *DIR*: mean time of `INV_TRANS` / `DIR_TRANS` from the timing statistics", ""]
+
+    # ---- summary
+    L += ["## Summary", "",
+          "Δ of the time step, averaged over all workloads, with the range over workloads "
+          "in brackets.", ""]
+    header = ["Executable"] + [f"{c}<br>{fam} {val}" for c in compilers for fam, val in columns]
+    rows = []
+    for exe in exes:
+        row = [f"`{exe}`"]
+        for c in compilers:
+            for fam, val in columns:
+                ds = [d["timestep_ms"] for (cc, e, f_, v, _), pair in pairs.items()
+                      if (cc, e, f_, v) == (c, exe, fam, val)
+                      for d in [deltas(pair)] if d and "timestep_ms" in d]
+                row.append(f"{fmt_pct(sum(ds) / len(ds), th)} [{min(ds):+.0f} … {max(ds):+.0f}]"
+                           if ds else "–")
+        rows.append(row)
+    L += md_table(header, rows, ["---"] + [":---:"] * (len(header) - 1)) + [""]
+
+    # ---- details per executable
+    L += ["## Results per executable", ""]
+    for exe in exes:
+        L += [f"### `{exe}`", ""]
+        for c in compilers:
+            for fam in args.families:
+                vals = FAMILIES[fam]
+                header = ["Workload"]
+                for val in vals:
+                    header += [f"{fam} {val}<br>ref step (ms)", "Δ step", "Δ INV", "Δ DIR"]
+                rows = []
+                for wl in args.workloads:
+                    row, any_data = [fmt_workload(wl)], False
+                    for val in vals:
+                        pair = pairs.get((c, exe, fam, val, wl), {})
+                        d = deltas(pair) or {}
+                        ref = pair.get("reference")
+                        any_data |= bool(pair)
+                        row += [f"{ref['timestep_ms']:.2f}" if ref else "–"]
+                        row += [fmt_pct(d.get(k), th) for k, _, _ in METRICS]
+                    if any_data:
+                        rows.append(row)
+                if not rows:
+                    continue
+                L += [f"#### {c}" + (f" — {fam}" if len(args.families) > 1 else ""), ""]
+                L += md_table(header, rows, ["---"] + ["---:"] * (len(header) - 1)) + [""]
+                imgs = [(val, plots[c].get((exe, fam, val))) for val in vals]
+                imgs = [(val, p) for val, p in imgs if p]
+                if imgs:
+                    L += md_table([f"{fam} {val}" for val, _ in imgs],
+                                  [[md_image(p, base, f"{c} {exe} {fam} {v}") for v, p in imgs]],
+                                  [":---:"] * len(imgs)) + [""]
+        if compare:
+            for fam in args.families:
+                imgs = [(val, compare.get((exe, fam, val))) for val in FAMILIES[fam]]
+                imgs = [(val, p) for val, p in imgs if p]
+                if imgs:
+                    L += [f"#### {' vs '.join(compilers)} — time step", ""]
+                    L += md_table([f"{fam} {val}" for val, _ in imgs],
+                                  [[md_image(p, base, f"compare {exe} {fam} {v}") for v, p in imgs]],
+                                  [":---:"] * len(imgs)) + [""]
+
+    # ---- failures
+    if failures or missing:
+        L += ["## Failed or missing runs", ""]
+        problems = {}  # (compiler, exe, workload, problem) -> {case: [variants]}
+        for f in failures:
+            key = (f["compiler"], f["exe"], f["workload"], f["reason"])
+            problems.setdefault(key, {}).setdefault(f"{f['family']} {f['value']}", []).append(f["variant"])
+        for c, exe, fam, val, wl, var in missing:
+            problems.setdefault((c, exe, wl, "no result file"), {}).setdefault(f"{fam} {val}", []).append(var)
+        rows = []
+        for (c, exe, wl, problem), cases in problems.items():
+            runs = ", ".join(f"{case} ({'both variants' if len(vs) == len(VARIANTS) else ', '.join(vs)})"
+                             for case, vs in cases.items())
+            rows.append([c, f"`{exe}`", fmt_workload(wl), runs, problem])
+        L += md_table(["Compiler", "Executable", "Workload", "Runs", "Problem"], rows) + [""]
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text("\n".join(L))
+    print(f"report: wrote {out_path}")
     return 0
 
 
@@ -656,6 +864,14 @@ def main(argv=None):
     p.add_argument("--metric", choices=[m[0] for m in METRICS], default="timestep_ms",
                    help="timing to compare (default: timestep_ms)")
     p.set_defaults(func=mode_compare)
+
+    p = sub.add_parser("report", parents=[common, plotting],
+                       help="regenerate the plots and write a markdown report for all compilers")
+    p.add_argument("--output", type=Path,
+                   help="report file (default: <plots-dir>/report.md)")
+    p.add_argument("--threshold", type=float, default=10.0,
+                   help="changes of at least this many percent are shown in bold (default: 10)")
+    p.set_defaults(func=mode_report)
 
     args = parser.parse_args(argv)
     if hasattr(args, "compiler"):
