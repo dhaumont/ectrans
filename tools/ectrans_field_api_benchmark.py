@@ -1,0 +1,542 @@
+#!/usr/bin/env python3
+# (C) Copyright 2026- ECMWF.
+#
+# This software is licensed under the terms of the Apache Licence Version 2.0
+# which can be obtained at http://www.apache.org/licenses/LICENSE-2.0.
+# In applying this licence, ECMWF does not waive the privileges and immunities
+# granted to it by virtue of its status as an intergovernmental organisation
+# nor does it submit to any jurisdiction.
+
+"""Field-API scaling study for the ecTrans benchmark executables.
+
+Compares ectrans-benchmark-{gpu,cpu}-{dp,sp} run with --field-api against a
+reference run (--keep-pgp-arrays-on-device --keep-psp-arrays-on-device) while
+the workload (-t, -f, -l) grows, for each value of --nproma and --callmode.
+
+Modes:
+  profile      run the executables and store their output
+  placeholder  write fake output files with the same structure
+  plot         parse the output files, write summary.csv and one plot per
+               (executable, parameter value)
+
+Typical use:
+  tools/ectrans_field_api_benchmark.py placeholder
+  tools/ectrans_field_api_benchmark.py plot
+  tools/ectrans_field_api_benchmark.py profile --bin-dir ../../build-nvidia/bin
+  tools/ectrans_field_api_benchmark.py plot
+"""
+
+import argparse
+import csv
+import os
+import random
+import re
+import shlex
+import subprocess
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+EXES = [
+    "ectrans-benchmark-gpu-dp",
+    "ectrans-benchmark-gpu-sp",
+    "ectrans-benchmark-cpu-dp",
+    "ectrans-benchmark-cpu-sp",
+]
+
+# --field-api and --keep-*-arrays-on-device are the two variants compared.
+VARIANTS = {
+    "field-api": ["--field-api"],
+    "reference": ["--keep-pgp-arrays-on-device", "--keep-psp-arrays-on-device"],
+}
+
+COMMON_ARGS = ["--uvders", "--scders", "--vordiv"]
+
+# Each value gives one plot per executable; the other parameter keeps its default.
+FAMILIES = {
+    "nproma": [1, 32, 64],
+    "callmode": [1, 2],
+}
+
+# Workload points (truncation, nfld, nlev).
+WORKLOADS = [
+    (79, 10, 10),
+    (79, 20, 20),
+    (79, 40, 40),
+    (159, 40, 40),
+    (255, 40, 40),
+]
+
+RESULTS_DIR = REPO_ROOT / "benchmark-results"
+PLOTS_DIR = REPO_ROOT / "benchmark-plots"
+
+PLACEHOLDER_MARKER = "# PLACEHOLDER output written by ectrans_field_api_benchmark.py, not a real run"
+COMMAND_PREFIX = "# command: "
+
+METRICS = [
+    ("timestep_ms", "Time step (avg of last steps)", "tab:blue"),
+    ("inv_trans_ms", "INV_TRANS (mean)", "tab:red"),
+    ("dir_trans_ms", "DIR_TRANS (mean)", "tab:green"),
+]
+VARIANT_STYLE = {
+    "field-api": dict(linestyle="-", marker="o"),
+    "reference": dict(linestyle="--", marker="s"),
+}
+
+
+# --------------------------------------------------------------------------- helpers
+
+def ngptot_octahedral(t):
+    """Number of grid points of the cubic octahedral grid O(t+1)."""
+    n = t + 1
+    return 4 * n * (n + 1) + 32 * n
+
+
+def workload_size(t, f, l):
+    return ngptot_octahedral(t) * f * l
+
+
+def family_option(family):
+    return {"nproma": "--nproma", "callmode": "--callmode"}[family]
+
+
+def run_path(results_dir, exe, family, value, workload, variant):
+    t, f, l = workload
+    return Path(results_dir) / exe / f"{family}-{value}__t{t}_f{f}_l{l}__{variant}.txt"
+
+
+def command(binary, family, value, workload, variant, niter=None, niter_warmup=None):
+    t, f, l = workload
+    cmd = [str(binary), "-t", str(t), "-f", str(f), "-l", str(l),
+           family_option(family), str(value)]
+    cmd += COMMON_ARGS + VARIANTS[variant]
+    if niter is not None:
+        cmd += ["-n", str(niter)]
+    if niter_warmup is not None:
+        cmd += ["--niter-warmup", str(niter_warmup)]
+    return cmd
+
+
+def iter_matrix(exes, families, workloads):
+    for exe in exes:
+        for family in families:
+            for value in FAMILIES[family]:
+                for workload in workloads:
+                    for variant in VARIANTS:
+                        yield exe, family, value, workload, variant
+
+
+def is_placeholder(path):
+    with open(path) as fh:
+        return "placeholder" in fh.readline().lower()
+
+
+# --------------------------------------------------------------------------- parsing
+
+TIMESTEP_RE = re.compile(r"^\s*Time step\s+\d+\s+took\s+([0-9.Ee+-]+)", re.M)
+ROUTINE_RE = re.compile(
+    r"^\s*\d+\s+(INV_TRANS|DIR_TRANS)\s+-.*?\s(\d+)\s+([0-9.]+)\s+([0-9.]+)\s+[0-9.]+\s+[0-9.]+\s*$",
+    re.M)
+PARAM_KEYS = ["call_mode", "nsmax", "ngptot", "nfld", "nlev", "nproma", "lfield_api",
+              "lpgp_on_gpu", "lpsp_on_gpu"]
+
+
+def parse_output(text, last_steps=7):
+    """Extract timings (all in ms) and runtime parameters from a benchmark output."""
+    steps = [float(x) for x in TIMESTEP_RE.findall(text)]
+    if not steps:
+        raise ValueError("no 'Time step N took' lines")
+    stable = steps[-last_steps:] if last_steps > 0 else steps
+    res = {"timestep_ms": 1000.0 * sum(stable) / len(stable), "nsteps": len(steps)}
+    for name, _calls, mean, _max in ROUTINE_RE.findall(text):
+        res[name.lower() + "_ms"] = float(mean)
+    for key in ("inv_trans_ms", "dir_trans_ms"):
+        if key not in res:
+            raise ValueError(f"no {key[:-3].upper()} line in timing table")
+    for key in PARAM_KEYS:
+        m = re.search(rf"^{key}\s+(\S+)\s*$", text, re.M)
+        if m:
+            v = m.group(1)
+            res[key] = {"T": True, "F": False}.get(v, int(v) if v.isdigit() else v)
+    return res
+
+
+def check_params(parsed, family, value, workload, variant):
+    """Return a list of mismatches between the file name and the printed parameters."""
+    t, f, l = workload
+    expected = {"nsmax": t, "nfld": f, "nlev": l,
+                "lfield_api": variant == "field-api"}
+    expected["call_mode" if family == "callmode" else "nproma"] = value
+    return [f"{k}={parsed[k]!r} (expected {v!r})"
+            for k, v in expected.items() if k in parsed and parsed[k] != v]
+
+
+# --------------------------------------------------------------------------- profile
+
+def find_bin_dir(bin_dir):
+    if bin_dir:
+        return Path(bin_dir)
+    for root in [Path.cwd(), REPO_ROOT, *REPO_ROOT.parents]:
+        cand = root / "build-nvidia" / "bin"
+        if cand.is_dir():
+            return cand
+    return Path("build-nvidia/bin")
+
+
+def mode_profile(args):
+    bin_dir = find_bin_dir(args.bin_dir)
+    print(f"executables from: {bin_dir}")
+    n_run = n_skip = n_fail = 0
+    missing = set()
+    for exe, family, value, workload, variant in iter_matrix(args.exes, args.families, args.workloads):
+        binary = bin_dir / exe
+        try:
+            found = binary.is_file() and os.access(binary, os.X_OK)
+        except OSError:
+            found = False
+        if not found and not args.dry_run:
+            if exe not in missing:
+                print(f"warning: {binary} not found, skipping its runs", file=sys.stderr)
+                missing.add(exe)
+            continue
+        out = run_path(args.results_dir, exe, family, value, workload, variant)
+        cmd = command(binary, family, value, workload, variant, args.niter, args.niter_warmup)
+        cmdline = shlex.join(cmd)
+        if out.exists() and not args.force and not is_placeholder(out):
+            print(f"skip (exists): {out}")
+            n_skip += 1
+            continue
+        print(f"run: {cmdline}")
+        if args.dry_run:
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        out.write_text(f"{COMMAND_PREFIX}{cmdline}\n{proc.stdout}")
+        n_run += 1
+        if proc.returncode != 0:
+            n_fail += 1
+            print(f"warning: exit code {proc.returncode}, see {out}", file=sys.stderr)
+    print(f"profile: {n_run} run, {n_skip} skipped, {n_fail} failed")
+    return 1 if n_fail else 0
+
+
+# --------------------------------------------------------------------------- placeholder
+
+EXE_FACTOR = {"gpu-dp": 1.0, "gpu-sp": 0.6, "cpu-dp": 8.0, "cpu-sp": 5.0}
+FAMILY_FACTOR = {("nproma", 1): 1.6, ("nproma", 32): 1.1, ("nproma", 64): 1.0,
+                 ("callmode", 1): 1.05, ("callmode", 2): 1.0}
+# Synthetic cost in seconds per (grid point x field x level) on gpu-dp.
+BASE_RATE = 2.9e-10
+GSTATS_ROWS = [  # num, routine, description, calls, share of the time step
+    (102, "LTINV_CTL", "Inv. Legendre transform", 10, 0.110),
+    (103, "LTDIR_CTL", "Dir. Legendre transform", 10, 0.108),
+    (106, "FTDIR_CTL", "Dir. Fourier transform", 10, 0.084),
+    (107, "FTINV_CTL", "Inv. Fourier transform", 10, 0.284),
+    (152, "LTINV_CTL", "M to L transposition", 10, 0.142),
+    (153, "LTDIR_CTL", "L to M transposition", 10, 0.047),
+    (157, "FTINV_CTL", "L to G transposition", 10, 0.113),
+    (158, "FTDIR_CTL", "G to L transposition", 10, 0.042),
+    (411, "TRGTOL/TRLTOM", "MPI communications", 10, 0.0003),
+    (412, "LTDIR/TRGTOL", "H<->D copies (direct)", 10, 0.0013),
+    (413, "FTDIR", "Low level FFT", 10, 0.082),
+    (414, "LEDIR", "Mat. mul.", 20, 0.040),
+    (421, "TRLTOG/TRMTOL", "MPI communications", 10, 0.0),
+    (422, "LTINV/TRLTOG", "H<->D copies (inverse)", 20, 0.0003),
+    (423, "FTINV", "Low level FFT", 10, 0.230),
+    (424, "LEINV", "Mat. mul.", 20, 0.049),
+]
+
+
+def gstats_line(num, routine, desc, calls, mean_ms, total_ms):
+    frac = 100.0 * mean_ms * calls / total_ms if total_ms else 0.0
+    return f"{num:4d} {routine:<14} - {desc:<28}{calls:6d}  {mean_ms:12.3f}  {mean_ms:12.3f}  {frac:8.2f}  {0.0:8.2f}"
+
+
+def placeholder_text(exe, family, value, workload, variant, rng, niter=10, nwarm=3):
+    t, f, l = workload
+    gpu = "-gpu-" in exe
+    ngptot = ngptot_octahedral(t)
+    nproma = value if family == "nproma" else ngptot
+    call_mode = value if family == "callmode" else 2
+    nspec2 = (t + 1) * (t + 2)
+    is_fa = variant == "field-api"
+
+    step = (BASE_RATE * workload_size(t, f, l) * EXE_FACTOR[exe.split("benchmark-")[1]]
+            * FAMILY_FACTOR[(family, value)]
+            * (rng.uniform(1.05, 1.25) if is_fa else 1.0) + 2e-4)
+    inv_share = rng.uniform(0.66, 0.71)
+    steps = [step * rng.uniform(150, 300)] + [step * rng.gauss(1.0, 0.015)
+                                               for _ in range(niter + nwarm - 1)]
+    timed = steps[nwarm:]
+    inv = [s * inv_share for s in timed]
+    dirr = [s - i for s, i in zip(timed, inv)]
+
+    def stats(title, vals):
+        v = sorted(vals)
+        return [title, "-" * len(title),
+                f"avg  (s): {sum(v) / len(v):9.4f}", f"min  (s): {v[0]:9.4f}",
+                f"max  (s): {v[-1]:9.4f}", f"med  (s): {v[len(v) // 2]:9.4f}"]
+
+    init_s = 0.2 + 1e-9 * ngptot * f * l
+    total_ms = 1000.0 * (init_s + sum(steps)) + 31.5
+    step_ms = 1000.0 * sum(timed) / niter
+    inv_ms = 1000.0 * sum(inv) / niter
+    dir_ms = 1000.0 * sum(dirr) / niter
+    tf = lambda b: "T" if b else "F"  # noqa: E731
+
+    lines = [
+        PLACEHOLDER_MARKER,
+        "cTrans at version: 2.2.0",
+        "commit: 0000000000000000000000000000000000000000",
+        "",
+        " SETUP_TRANS: LDUSEFFTW option is not relevant for GPUs" if gpu else "",
+        f" R%NTMAX=  {t:11d}",
+        f" R%NSMAX=  {t:11d}",
+        f" setup_trans: sizes1 NUMP=  {t + 1:11d}",
+        " Using OpenACC" if gpu else " Using OpenMP",
+        " ",
+        "======= Start of runtime parameters =======",
+        " ",
+        f"call_mode  {call_mode}",
+        f"nsmax      {t}",
+        f"grid       O{t + 1}",
+        f"ndgl       {2 * (t + 1)}",
+        "nproc      1", "nthread    4", "nprgpns    1", "nprgpew    1",
+        "nprtrw     1", "nprtrv     1",
+        f"ngptot     {ngptot}",
+        f"ngptotg    {ngptot}",
+        f"nfld       {f}",
+        f"nlev       {l}",
+        f"nproma     {nproma}",
+        "npromatr   0",
+        f"ngpblks    {-(-ngptot // nproma)}",
+        f"nspec2     {nspec2}",
+        f"nspec2g    {nspec2}",
+        "luseflt    F", "lusefftw   F", "nopt_mem_tr0",
+        "lvordiv    T", "lscders    T", "luvder     T",
+        f"lfield_api {tf(is_fa)}",
+        "lalloperm  T",
+        f"lpgp_on_gpu {tf(not is_fa)}",
+        f"lpsp_on_gpu {tf(not is_fa)}",
+        " ",
+        "======= End of runtime parameters =======",
+        " ", " ",
+        f"ectrans_benchmark initialisation, on 1 tasks, took {init_s:9.2f} sec",
+        " ",
+        f"Running for {niter} iterations with {nwarm} extra warm-up iterations",
+        " ",
+    ]
+    lines += [f"Time step {i:6d} took {s:7.4f}" for i, s in enumerate(steps, 1)]
+    lines += [" ", "======= End of spectral transforms  =======", " ",
+              "======= Start of time step stats =======", " "]
+    lines += stats("Inverse transforms", inv) + [" "]
+    lines += stats("Direct transforms", dirr) + [" "]
+    lines += stats("Inverse-direct transforms", timed)
+    lines += [f"loop (s): {sum(timed):9.4f}", " ",
+              "======= End of time step stats =======", " ",
+              "===-=== START OF TIMING STATISTICS ===-===", " ",
+              "STATS FOR ALL TASKS",
+              " NUM ROUTINE                                     CALLS      MEAN(ms)       MAX(ms)   FRAC(%)  UNBAL(%)",
+              gstats_line(0, "PROGRAM", "Total", 1, total_ms, total_ms),
+              gstats_line(1, "SETUP_TRANS0", "Setup ecTrans", 1, 0.1, total_ms),
+              gstats_line(2, "SETUP_TRANS", "Setup ecTrans handle", 1, 31.4, total_ms),
+              gstats_line(3, "TIME STEP", "Time step", niter, step_ms, total_ms),
+              gstats_line(4, "INV_TRANS", "Inverse transform", niter, inv_ms, total_ms),
+              gstats_line(5, "DIR_TRANS", "Direct transform", niter, dir_ms, total_ms)]
+    lines += [gstats_line(num, r, d, c, share * step_ms * 10 / c, total_ms)
+              for num, r, d, c, share in GSTATS_ROWS]
+    lines += ["TOTAL MEASURED IMBALANCE =       0.0 SECONDS,  0.0 PERCENT",
+              f"TOTAL WALLCLOCK TIME {total_ms / 1000:12.3f} CPU TIME {total_ms / 1000:12.3f}"
+              f" VECTOR TIME {total_ms / 1000:12.3f}"]
+    return "\n".join(lines) + "\n"
+
+
+def mode_placeholder(args):
+    rng = random.Random(args.seed)
+    n_written = n_kept = 0
+    for exe, family, value, workload, variant in iter_matrix(args.exes, args.families, args.workloads):
+        out = run_path(args.results_dir, exe, family, value, workload, variant)
+        text = placeholder_text(exe, family, value, workload, variant, rng)
+        if out.exists() and not is_placeholder(out):
+            print(f"keep real result: {out}")
+            n_kept += 1
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text)
+        n_written += 1
+    print(f"placeholder: {n_written} files written to {args.results_dir}, "
+          f"{n_kept} real results kept")
+    return 0
+
+
+# --------------------------------------------------------------------------- plot
+
+def collect(args):
+    records = []
+    for exe, family, value, workload, variant in iter_matrix(args.exes, args.families, args.workloads):
+        path = run_path(args.results_dir, exe, family, value, workload, variant)
+        if not path.exists():
+            continue
+        try:
+            parsed = parse_output(path.read_text(), args.last_steps)
+        except ValueError as err:
+            print(f"warning: cannot parse {path}: {err}", file=sys.stderr)
+            continue
+        for msg in check_params(parsed, family, value, workload, variant):
+            print(f"warning: {path}: {msg}", file=sys.stderr)
+        t, f, l = workload
+        ngptot = parsed.get("ngptot", ngptot_octahedral(t))
+        records.append(dict(
+            exe=exe, family=family, value=value, t=t, f=f, l=l, variant=variant,
+            ngptot=ngptot, workload=ngptot * f * l,
+            timestep_ms=parsed["timestep_ms"], inv_trans_ms=parsed["inv_trans_ms"],
+            dir_trans_ms=parsed["dir_trans_ms"], placeholder=is_placeholder(path),
+            file=str(path.relative_to(args.results_dir))))
+    return records
+
+
+def write_summary(records, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(records[0].keys()))
+        w.writeheader()
+        w.writerows(records)
+
+
+def plot_one(recs, exe, family, value, out_path, dpi):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    series = {}
+    for r in recs:
+        series.setdefault(r["variant"], []).append(r)
+    for v in series.values():
+        v.sort(key=lambda r: r["workload"])
+
+    ref = series.get("reference") or series.get("field-api")
+    norm = ref[-1]["timestep_ms"]  # reference time step at the largest workload
+
+    fig, (ax, axr) = plt.subplots(2, 1, figsize=(8, 6.5), sharex=True,
+                                  gridspec_kw=dict(height_ratios=[3, 1.2], hspace=0.08))
+    for key, label, color in METRICS:
+        for variant, rs in series.items():
+            ax.plot([r["workload"] for r in rs], [r[key] / norm for r in rs],
+                    color=color, label=f"{label} · {variant}", **VARIANT_STYLE[variant])
+        if "field-api" in series and "reference" in series:
+            fa = {r["workload"]: r[key] for r in series["field-api"]}
+            pts = [(r["workload"], fa[r["workload"]] / r[key])
+                   for r in series["reference"] if r["workload"] in fa and r[key] > 0]
+            if pts:
+                axr.plot(*zip(*pts), color=color, marker="o", label=label)
+
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_ylabel(f"time / reference time step at largest workload\n(= {norm:.3g} ms)")
+    ax.grid(True, which="both", alpha=0.3)
+    ax.legend(fontsize=8, ncol=2)
+
+    axr.axhline(1.0, color="black", linewidth=0.8)
+    axr.set_ylabel("field-api / reference")
+    axr.grid(True, alpha=0.3)
+    axr.set_xlabel("workload = ngptot × nfld × nlev")
+
+    ticks = sorted({(r["workload"], r["t"], r["f"], r["l"]) for r in recs})
+    axr.set_xticks([w for w, *_ in ticks])
+    axr.set_xticklabels([f"T{t}\n{f}×{l}" for _, t, f, l in ticks], fontsize=8)
+    axr.minorticks_off()
+    ax.minorticks_off()
+
+    title = f"{exe}   |   {family} = {value}"
+    if any(r["placeholder"] for r in recs):
+        title += "   (PLACEHOLDER DATA)"
+    ax.set_title(title)
+    fig.savefig(out_path, dpi=dpi, bbox_inches="tight")
+    plt.close(fig)
+
+
+def mode_plot(args):
+    records = collect(args)
+    if not records:
+        print(f"no result files found in {args.results_dir}", file=sys.stderr)
+        return 1
+    plots_dir = Path(args.plots_dir)
+    write_summary(records, plots_dir / "summary.csv")
+    groups = {}
+    for r in records:
+        groups.setdefault((r["exe"], r["family"], r["value"]), []).append(r)
+    for (exe, family, value), recs in sorted(groups.items()):
+        out = plots_dir / f"{exe}__{family}-{value}.{args.format}"
+        plot_one(recs, exe, family, value, out, args.dpi)
+        print(f"wrote {out}")
+    print(f"plot: {len(groups)} plots and summary.csv in {plots_dir}")
+    return 0
+
+
+# --------------------------------------------------------------------------- CLI
+
+def parse_workloads(spec):
+    out = []
+    for item in spec.split(","):
+        parts = item.strip().split("/")
+        if len(parts) != 3 or not all(p.isdigit() for p in parts):
+            raise argparse.ArgumentTypeError(f"bad workload {item!r}, expected T/F/L e.g. 79/10/10")
+        out.append(tuple(int(p) for p in parts))
+    return out
+
+
+def parse_list(choices):
+    def parse(spec):
+        items = [s.strip() for s in spec.split(",") if s.strip()]
+        full = [c for item in items for c in choices if c == item or c.endswith("-" + item)]
+        bad = [i for i in items if not any(c == i or c.endswith("-" + i) for c in choices)]
+        if bad:
+            raise argparse.ArgumentTypeError(f"unknown {bad}, choose from {choices}")
+        return list(dict.fromkeys(full))
+    return parse
+
+
+def main(argv=None):
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--results-dir", type=Path, default=RESULTS_DIR,
+                        help=f"output files directory (default: {RESULTS_DIR})")
+    common.add_argument("--exes", type=parse_list(EXES), default=EXES,
+                        help="comma-separated executables, full names or suffixes like gpu-dp")
+    common.add_argument("--families", type=parse_list(list(FAMILIES)), default=list(FAMILIES),
+                        help="comma-separated parameter families: nproma,callmode")
+    common.add_argument("--workloads", type=parse_workloads, default=WORKLOADS,
+                        help="comma-separated T/F/L points (default: "
+                             + ",".join("/".join(map(str, w)) for w in WORKLOADS) + ")")
+
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="mode", required=True)
+
+    p = sub.add_parser("profile", parents=[common], help="run the executables")
+    p.add_argument("--bin-dir", help="directory of the executables (default: build-nvidia/bin "
+                                     "searched upwards from the working and source directories)")
+    p.add_argument("--force", action="store_true", help="rerun even if a real result exists")
+    p.add_argument("--dry-run", action="store_true", help="print the commands only")
+    p.add_argument("--niter", type=int, help="passed as -n")
+    p.add_argument("--niter-warmup", type=int, help="passed as --niter-warmup")
+    p.set_defaults(func=mode_profile)
+
+    p = sub.add_parser("placeholder", parents=[common], help="write fake output files")
+    p.add_argument("--seed", type=int, default=42)
+    p.set_defaults(func=mode_placeholder)
+
+    p = sub.add_parser("plot", parents=[common], help="plot the output files")
+    p.add_argument("--plots-dir", type=Path, default=PLOTS_DIR)
+    p.add_argument("--last-steps", type=int, default=7,
+                   help="number of final time steps averaged (default: 7; 0 = all)")
+    p.add_argument("--format", choices=["png", "pdf", "svg"], default="png")
+    p.add_argument("--dpi", type=int, default=150)
+    p.set_defaults(func=mode_plot)
+
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
