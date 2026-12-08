@@ -394,8 +394,8 @@ def mode_placeholder(args):
 
 # --------------------------------------------------------------------------- plot
 
-def collect(args, results_dir, compiler, failures=None):
-    """Parse the result files of one compiler; unparseable files go to `failures`."""
+def collect(args, results_dir, compiler):
+    """Parse the result files of one compiler; unparseable files are skipped with a warning."""
     records = []
     for exe, family, value, workload, variant in iter_matrix(args.exes, args.families, args.workloads):
         path = run_path(results_dir, exe, family, value, workload, variant)
@@ -408,9 +408,6 @@ def collect(args, results_dir, compiler, failures=None):
             parsed = parse_output(text, args.last_steps)
         except ValueError as err:
             print(f"warning: cannot parse {path}: {err}", file=sys.stderr)
-            if failures is not None:
-                failures.append(dict(compiler=compiler, exe=exe, family=family, value=value,
-                                     workload=workload, variant=variant, reason=str(err)))
             continue
         for msg in check_params(parsed, family, value, workload, variant):
             print(f"warning: {path}: {msg}", file=sys.stderr)
@@ -615,8 +612,15 @@ def pct_change(fa, ref):
 def fmt_pct(d, threshold):
     if d is None:
         return "–"
-    txt = f"{d:+.1f} %"
-    return f"**{txt}**" if abs(d) >= threshold else txt
+    # LaTeX colour: rendered by both GitHub and the VS Code markdown preview,
+    # which strip or ignore HTML style attributes respectively.
+    txt = f"{d:+.1f}\\,\\%"
+    if abs(d) >= threshold:
+        txt = f"\\mathbf{{{txt}}}"
+    if round(d, 1) == 0:
+        return f"${txt}$"
+    color = "red" if d > 0 else "green"
+    return f"${{\\color{{{color}}}{txt}}}$"
 
 
 def fmt_workload(workload):
@@ -659,9 +663,9 @@ def mode_report(args):
     base = out_path.parent
     th = args.threshold
 
-    records, failures, compilers = [], [], []
+    records, compilers = [], []
     for compiler in COMPILERS:
-        recs = collect(args, args.results_root / compiler, compiler, failures)
+        recs = collect(args, args.results_root / compiler, compiler)
         if recs:
             compilers.append(compiler)
             records += recs
@@ -671,17 +675,8 @@ def mode_report(args):
 
     plots = {c: make_plots(args, c, [r for r in records if r["compiler"] == c],
                            args.plots_root / c) for c in compilers}
-    compare = make_compare(args, records, "timestep_ms") if len(compilers) > 1 else {}
 
     pairs = pair_runs(records)
-    present = {(r["compiler"], r["exe"], r["family"], r["value"], (r["t"], r["f"], r["l"]), r["variant"])
-               for r in records}
-    failed = {(f["compiler"], f["exe"], f["family"], f["value"], f["workload"], f["variant"])
-              for f in failures}
-    missing = [(c, exe, fam, val, wl, var)
-               for c in compilers
-               for exe, fam, val, wl, var in iter_matrix(args.exes, args.families, args.workloads)
-               if (c, exe, fam, val, wl, var) not in present | failed]
     columns = [(fam, val) for fam in args.families for val in FAMILIES[fam]]
     exes = [e for e in args.exes if any(r["exe"] == e for r in records)]
     placeholder = any(r["placeholder"] for r in records)
@@ -703,7 +698,9 @@ def mode_report(args):
           "- **reference**: `--keep-pgp-arrays-on-device --keep-psp-arrays-on-device` on GPU, "
           "no extra flag on CPU", "",
           "**Δ = (field-api − reference) / reference.** A negative Δ means field-api is faster, "
-          f"a positive Δ means it is slower. Values of ±{th:g} % or more are in **bold**.", "",
+          f"a positive Δ means it is slower: ${{\\color{{red}}\\text{{red}}}}$ = field-api slower, "
+          f"${{\\color{{green}}\\text{{green}}}}$ = field-api faster. "
+          f"Values of ±{th:g} % or more are in **bold**.", "",
           f"- *Time step*: mean of the last {args.last_steps or 'all'} time steps",
           "- *INV* / *DIR*: mean time of `INV_TRANS` / `DIR_TRANS` from the timing statistics", ""]
 
@@ -727,8 +724,10 @@ def mode_report(args):
 
     # ---- details per executable
     L += ["## Results per executable", ""]
-    for exe in exes:
-        L += [f"### `{exe}`", ""]
+    for i, exe in enumerate(exes, 1):
+        if i > 1:
+            L += ["---", ""]
+        L += [f"### {i}. `{exe}`", ""]
         for c in compilers:
             for fam in args.families:
                 vals = FAMILIES[fam]
@@ -757,31 +756,6 @@ def mode_report(args):
                     L += md_table([f"{fam} {val}" for val, _ in imgs],
                                   [[md_image(p, base, f"{c} {exe} {fam} {v}") for v, p in imgs]],
                                   [":---:"] * len(imgs)) + [""]
-        if compare:
-            for fam in args.families:
-                imgs = [(val, compare.get((exe, fam, val))) for val in FAMILIES[fam]]
-                imgs = [(val, p) for val, p in imgs if p]
-                if imgs:
-                    L += [f"#### {' vs '.join(compilers)} — time step", ""]
-                    L += md_table([f"{fam} {val}" for val, _ in imgs],
-                                  [[md_image(p, base, f"compare {exe} {fam} {v}") for v, p in imgs]],
-                                  [":---:"] * len(imgs)) + [""]
-
-    # ---- failures
-    if failures or missing:
-        L += ["## Failed or missing runs", ""]
-        problems = {}  # (compiler, exe, workload, problem) -> {case: [variants]}
-        for f in failures:
-            key = (f["compiler"], f["exe"], f["workload"], f["reason"])
-            problems.setdefault(key, {}).setdefault(f"{f['family']} {f['value']}", []).append(f["variant"])
-        for c, exe, fam, val, wl, var in missing:
-            problems.setdefault((c, exe, wl, "no result file"), {}).setdefault(f"{fam} {val}", []).append(var)
-        rows = []
-        for (c, exe, wl, problem), cases in problems.items():
-            runs = ", ".join(f"{case} ({'both variants' if len(vs) == len(VARIANTS) else ', '.join(vs)})"
-                             for case, vs in cases.items())
-            rows.append([c, f"`{exe}`", fmt_workload(wl), runs, problem])
-        L += md_table(["Compiler", "Executable", "Workload", "Runs", "Problem"], rows) + [""]
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(L))
